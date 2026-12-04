@@ -161,7 +161,7 @@ const maquinas = [
         "marca": "Valtra",
         "ano": 2012,
         "horas": 6500,
-        "preco": 110000,
+        "preco": 105000,
         "local": "Região de Itaporanga-SP",
         "imagens": [
             "imagens/Valtra A850-2.jpg.jpeg",
