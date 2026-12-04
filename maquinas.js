@@ -70,7 +70,7 @@ const maquinas = [
         "ano": 2019,
         "horas": 3800,
         "preco": 420000,
-        "local": "Região de Piraju-SP",
+        "local": "Região de Taquarituba-SP",
         "imagens": [
             "imagens/Valtra BH 194-04.jpeg.jpeg",
             "imagens/Valtra BH 194-05.jpeg.jpeg",
