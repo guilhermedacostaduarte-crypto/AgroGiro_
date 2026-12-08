@@ -156,6 +156,50 @@ const maquinas = [
         }
     },
     {
+        "id": 40,
+        "nome": "Trator Massey Ferguson 292 Advanced",
+        "marca": "Massey Ferguson",
+        "ano": 2004,
+        "horas": 3700,
+        "preco": 136000,
+        "local": "Região de Itaporanga-SP",
+        "imagens": [
+            "imagens/Massey Fergunson 292-01.jpg.jpeg",
+            "imagens/Massey Fergunson 292-02.jpg.jpeg",
+            "imagens/Massey Fergunson 292-03.jpg.jpeg",
+            "imagens/Massey Fergunson 292-04.jpg.jpeg"
+        ],
+        "tipo": "Trator",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
+        "id": 41,
+        "nome": "Trator New Holland TM135 - Tração 4x4",
+        "marca": "New Holland",
+        "ano": 2008,
+        "horas": 12700,
+        "preco": 135000,
+        "local": "Região de Cambé-PR",
+        "imagens": [
+            "imagens/New Holland TM135-01.jpg.jpeg",
+            "imagens/New Holland TM135-02.jpg.jpeg",
+            "imagens/New Holland TM135-03.jpg.jpeg",
+            "imagens/New Holland TM135-04.jpg.jpeg",
+            "imagens/New Holland TM135-05.jpg.jpeg",
+            "imagens/New Holland TM135-06.jpg.jpeg",
+            "imagens/New Holland TM135-07.jpg.jpeg",
+            "imagens/New Holland TM135-08.jpg.jpeg"
+        ],
+        "tipo": "Trator",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
         "id": 7,
         "nome": "Trator Valtra A850 (Único Dono)",
         "marca": "Valtra",
