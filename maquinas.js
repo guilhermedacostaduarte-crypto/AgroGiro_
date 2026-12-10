@@ -12,7 +12,7 @@ const maquinas = [
         "marca": "John Deere",
         "ano": 2018,
         "horas": 18967,
-        "preco": 610000,
+        "preco": 580000,
         "local": "Região de Botucatu-SP",
         "imagens": [
             "imagens/JD 8270r-01.jpg.jpg",
