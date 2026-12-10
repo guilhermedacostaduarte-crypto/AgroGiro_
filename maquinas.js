@@ -12,6 +12,7 @@ const maquinas = [
         "marca": "John Deere",
         "ano": 2018,
         "horas": 18967,
+        "preco_anterior": 610000,
         "preco": 580000,
         "local": "Região de Botucatu-SP",
         "imagens": [
@@ -818,7 +819,7 @@ const maquinas = [
         "id": 37,
         "nome": "Afofador Duplo de Mandioca",
         "marca": "Arados Tupã",
-        "ano": 2019/2020,
+        "ano": "2019/2020",
         "preco": 33000,
         "local": "Região de Quatá-SP",
         "imagens": [
@@ -849,7 +850,7 @@ const maquinas = [
     },
     {
         "id": 39,
-        "nome": "Pulverizador Jacto Advance 3000 - 24 metros de barra (GPS LB1100 e Corte de Seção - Cardan Grande Angular",
+        "nome": "Pulverizador Jacto Advance 3000 - 24 metros de barra (GPS LB1100 e Corte de Seção - Cardan Grande Angular)",
         "marca": "Jacto",
         "ano": 2017,
         "preco": 112000,
