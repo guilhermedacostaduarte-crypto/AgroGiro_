@@ -305,50 +305,6 @@ const maquinas = [
         }
     },
     {
-        "id": 12,
-        "nome": "Distribuidor de Adubo e Calcário - Tatu DCA2 7500 - Esteira 80cm (Único dono)",
-        "marca": "Tatu Marchesan",
-        "ano": 2018,
-        "preco": 35000,
-        "local": "Região de Coromandel-MG",
-        "imagens": [
-            "imagens/Distribuidor tatu 7500-01.jpeg.jpeg",
-            "imagens/Distribuidor tatu 7500-02.jpeg.jpeg",
-            "imagens/Distribuidor tatu 7500-03.jpeg.jpeg",
-            "imagens/Distribuidor tatu 7500-04.jpeg.jpeg",
-            "imagens/Distribuidor tatu 7500-05.jpeg.jpeg",
-            "imagens/Distribuidor tatu 7500-06.jpeg.jpeg",
-            "imagens/Distribuidor tatu 7500-07.jpeg.jpeg"
-        ],
-        "tipo": "Implementos",
-        "vendedor": {
-            "telefone": "16 99785-4876",
-            "email": "contato.agrogiro@gmail.com"
-        }
-    },
-    {
-        "id": 13,
-        "nome": "Escarificador Piccin EPCR 300 - 11 hastes",
-        "marca": "Piccin",
-        "ano": 2017,
-        "preco": 55000,
-        "local": "Região de Coromandel-MG",
-        "imagens": [
-            "imagens/Escarificador piccin.01.jpeg.jpeg",
-            "imagens/Escarificador piccin.02.jpeg.jpeg",
-            "imagens/Escarificador piccin.03.jpeg.jpeg",
-            "imagens/Escarificador piccin.04.jpeg.jpeg",
-            "imagens/Escarificador piccin.05.jpeg.jpeg",
-            "imagens/Escarificador piccin.06.jpeg.jpeg",
-            "imagens/Escarificador piccin.07.jpeg.jpeg"
-        ],
-        "tipo": "Implementos",
-        "vendedor": {
-            "telefone": "16 99785-4876",
-            "email": "contato.agrogiro@gmail.com"
-        }
-    },
-    {
         "id": 14,
         "nome": "Plantadora Adubadora de Soja COP CA 9/9",
         "marca": "Tatu Marchesan",
