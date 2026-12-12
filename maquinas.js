@@ -86,27 +86,6 @@ const maquinas = [
         }
     },
     {
-        "id": 4,
-        "nome": "Trator Massey Ferguson 4708 (Reversor Eletro-hidráulico - Único dono) ",
-        "marca": "Massey Ferguson",
-        "ano": 2019,
-        "horas": 2520,
-        "preco": 150000,
-        "local": "Região de Santa Cruz do Rio Pardo-SP",
-        "imagens": [
-            "imagens/Massey Fergunson 4708-01.jpg.jpeg",
-            "imagens/Massey Fergunson 4708-02.jpg.jpeg",
-            "imagens/Massey Fergunson 4708-03.jpg.jpeg",
-            "imagens/Massey Fergunson 4708-05.jpg.jpeg",
-            "imagens/Massey Fergunson 4708-04.jpg.jpeg"
-        ],
-        "tipo": "Trator",
-        "vendedor": {
-            "telefone": "16 99785-4876",
-            "email": "contato.agrogiro@gmail.com"
-        }
-    },
-    {
         "id": 5,
         "nome": "Trator Massey Ferguson 4707 (Tração central - Reversor Eletro-hidráulico - Super Redutor - Único dono) ",
         "marca": "Massey Ferguson",
