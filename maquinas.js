@@ -205,8 +205,8 @@ const maquinas = [
         "preco": 350000,
         "local": "Região de São Pedro dos Ferros-MG",
         "imagens": [
-            "imagens/Super carregadeira SC 800-01.jpg.jpeg",
             "imagens/Super carregadeira SC 800-02.jpg.jpeg",
+            "imagens/Super carregadeira SC 800-01.jpg.jpeg",
             "imagens/Super carregadeira SC 800-03.jpg.jpeg",
             "imagens/Super carregadeira SC 800-04.jpg.jpeg",
             "imagens/Super carregadeira SC 800-05.jpg.jpeg"
