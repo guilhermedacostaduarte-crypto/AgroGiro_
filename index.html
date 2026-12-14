@@ -39,6 +39,18 @@
     <title>Máquinas Agrícolas Usadas à Venda com Preço no Brasil | AgroGiro</title>
     <meta name="description" content="Máquinas agrícolas usadas à venda em todo o Brasil com preço real: tratores, colheitadeiras, plantadeiras, pulverizadores e implementos. Negocie direto no WhatsApp!">
     <link rel="canonical" id="canonicalLink" href="https://agrogiro-multmarcas.com.br/">
+    <script>
+      (function() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var id = params.get('id');
+          var link = document.getElementById('canonicalLink');
+          if (id && /^\d+$/.test(id) && link) {
+            link.setAttribute('href', 'https://agrogiro-multmarcas.com.br/?id=' + id);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="alternate" hreflang="pt-BR" href="https://agrogiro-multmarcas.com.br/">
     <link rel="icon" href="imagens/logo.png.png">
 
@@ -651,19 +663,20 @@
         <div class="maquinas-grid" id="maquinasGrid"></div>
         <noscript>
             <ul>
-                <li><a href="?id=1">Trator John Deere 8270R (Transmissão e motor revisados em 2026) - Único dono - 2018 - R$ 610.000</a></li>
+                <li><a href="?id=1">Trator John Deere 8270R (Transmissão e motor revisados em 2026) - Único dono - 2018 - R$ 580.000</a></li>
                 <li><a href="?id=2">Pulverizador Uniport 2500 Star - 24 metros de barra (Único dono) - 2013 - R$ 420.000</a></li>
                 <li><a href="?id=3">Trator Valtra BH 194 HiTech (Único dono) - 2019 - R$ 420.000</a></li>
-                <li><a href="?id=4">Trator Massey Ferguson 4708 (Reversor Eletro-hidráulico - Único dono) - 2019 - R$ 150.000</a></li>
                 <li><a href="?id=5">Trator Massey Ferguson 4707 (Tração central - Reversor Eletro-hidráulico - Super Redutor - Único dono) - 2023 - R$ 225.000</a></li>
                 <li><a href="?id=6">Pulverizador Uniport 3030 - 32 metros de barra (Sistema Bico a Bico) - 2021 - R$ 1.030.000</a></li>
-                <li><a href="?id=7">Trator Valtra A850 (Único Dono) - 2012 - R$ 110.000</a></li>
+                <li><a href="?id=40">Trator Massey Ferguson 292 Advanced - 2004 - R$ 136.000</a></li>
+                <li><a href="?id=41">Trator New Holland TM135 - Tração 4x4 - 2008 - R$ 135.000</a></li>
+                <li><a href="?id=42">Trator Massey Ferguson 7318 - Tração 4x4 - 180cv - 2024 - R$ 450.000</a></li>
+                <li><a href="?id=43">Super Carregadeira SC 800 - BELL C Cabine Aberta - 2024 - R$ 350.000</a></li>
+                <li><a href="?id=7">Trator Valtra A850 (Único Dono) - 2012 - R$ 105.000</a></li>
                 <li><a href="?id=8">Trator Ford 7610 (Transmissão e motor revisados) - 1990 - R$ 95.000</a></li>
-                <li><a href="?id=9">Trator TS 110  - New Holland (Com Reversor) - 2004 - R$ 100.000</a></li>
+                <li><a href="?id=9">Trator TS 110 - New Holland (Com Reversor) - 2004 - R$ 100.000</a></li>
                 <li><a href="?id=10">Colheitadeira John Deere S440 + Plataforma de Corte 625F - 25 Pés (Colhedora de Soja) - Único dono - 2017 - R$ 540.000</a></li>
                 <li><a href="?id=11">Pulverizador Jacto Condor 800 - Barra de 14 metros (Elétrico eletrônico, 4 sessões) - 2024 - R$ 70.000</a></li>
-                <li><a href="?id=12">Distribuidor de Adubo e Calcário - Tatu DCA2 7500 - Esteira 80cm (Único dono) - 2018 - R$ 35.000</a></li>
-                <li><a href="?id=13">Escarificador Piccin EPCR 300 - 11 hastes - 2017 - R$ 55.000</a></li>
                 <li><a href="?id=14">Plantadora Adubadora de Soja COP CA 9/9 - 2019 - R$ 165.000</a></li>
                 <li><a href="?id=15">CARREGADEIRA CBT 8060 4X4 - 1990 - R$ 110.000</a></li>
                 <li><a href="?id=16">Plantadeira de Cana TT 8022BT (Automatizada) - 2023 - R$ 430.000</a></li>
@@ -686,6 +699,10 @@
                 <li><a href="?id=33">Trator Valtra BM110 - 2004 - R$ 110.000</a></li>
                 <li><a href="?id=34">Trator MF 4275 - Lâmina e concha com bomba independente (Único Dono) - 2013 - R$ 155.000</a></li>
                 <li><a href="?id=35">Plantadeira Fankhauser 5030 9 linhas - 45cm (Micron Instalado) - 2008 - R$ 53.000</a></li>
+                <li><a href="?id=36">Distribuidor de Adubo e Calcário - Tatu DCA2 7500 - Esteira 80cm (Único dono) - 2013 - R$ 30.000</a></li>
+                <li><a href="?id=37">Afofador Duplo de Mandioca - 2019/2020 - R$ 33.000</a></li>
+                <li><a href="?id=38">Roçadeira Dupla Tatu - 2020 - R$ 34.000</a></li>
+                <li><a href="?id=39">Pulverizador Jacto Advance 3000 - 24 metros de barra (GPS LB1100 e Corte de Seção - Cardan Grande Angular) - 2017 - R$ 112.000</a></li>
             </ul>
         </noscript>
         <div class="paginacao" id="paginacao"></div>
@@ -901,6 +918,17 @@
         });
     }
 
+    function definirRobots(conteudo) {
+        var metaRobots = document.querySelector('meta[name="robots"]');
+        if (metaRobots) metaRobots.setAttribute('content', conteudo);
+    }
+
+    function normalizarMarca(marca) {
+        var m = String(marca || 'AgroGiro').trim();
+        if (m.toLowerCase() === 'massey fergunson') return 'Massey Ferguson';
+        return m;
+    }
+
     // =======================================================
     // SEO TÉCNICO NACIONAL DINÂMICO (SCHEMA.ORG + META TAGS)
     // =======================================================
@@ -937,6 +965,7 @@
 
     function montarSchemaProduto(m) {
         var urlProduto = SITE_URL + '?id=' + m.id;
+        var marcaNormalizada = normalizarMarca(m.marca);
         var imgsAbsolutas = obterImagens(m).map(function(src) {
             if (src.indexOf('http://') === 0 || src.indexOf('https://') === 0) return src;
             return encodeURI(SITE_URL + src.replace(/^\.\//, '')).replace(/#/g, '%23');
@@ -946,12 +975,12 @@
             "@type": "Product",
             "name": m.nome.trim(),
             "image": imgsAbsolutas,
-            "description": m.nome.trim() + " usado à venda no Brasil. Marca " + m.marca + ", ano " + m.ano + (m.horas ? ", " + m.horas + " horas" : "") + ", localizado na " + m.local + ". Preço: R$ " + m.preco.toLocaleString('pt-BR') + ". Negociação direta pelo WhatsApp na AgroGiro.",
+            "description": m.nome.trim() + " usado à venda no Brasil. Marca " + marcaNormalizada + ", ano " + m.ano + (m.horas ? ", " + m.horas + " horas" : "") + ", localizado na " + m.local + ". Preço: R$ " + m.preco.toLocaleString('pt-BR') + ". Negociação direta pelo WhatsApp na AgroGiro.",
             "sku": "AGROGIRO-" + m.id,
             "mpn": "AGROGIRO-" + m.id,
             "brand": {
                 "@type": "Brand",
-                "name": m.marca
+                "name": marcaNormalizada
             },
             "category": "Máquinas Agrícolas Usadas > " + m.tipo,
             "productionDate": String(m.ano),
@@ -994,6 +1023,7 @@
     }
 
     function aplicarSeoHome() {
+        definirRobots('index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
         atualizarMetaTagsDinamicas(
             TITULO_HOME,
             DESC_HOME,
@@ -1020,6 +1050,7 @@
     }
 
     function aplicarSeoProduto(m) {
+        definirRobots('index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
         var precoFmt = m.preco.toLocaleString('pt-BR');
         var urlProduto = SITE_URL + '?id=' + m.id;
         var primeiraImg = obterImagens(m)[0];
@@ -1124,7 +1155,7 @@
     }
 
     function popularMarcas() {
-        let marcas = [...new Set(maquinas.map(m => m.marca))].sort();
+        let marcas = [...new Set(maquinas.map(m => normalizarMarca(m.marca)))].sort();
         marcas.forEach(marca => {
             let option = document.createElement('option');
             option.value = marca;
@@ -1152,7 +1183,7 @@
     function renderizar() {
         let filtradas = maquinas.filter(m => {
             let matchTipo = (filtroTipoAtivo === 'todos' || m.tipo === filtroTipoAtivo);
-            let matchMarca = (filtroMarcaAtiva === 'todas' || m.marca === filtroMarcaAtiva);
+            let matchMarca = (filtroMarcaAtiva === 'todas' || normalizarMarca(m.marca) === filtroMarcaAtiva);
             return matchTipo && matchMarca;
         });
 
@@ -1179,7 +1210,7 @@
                 `<div class="info">
                     <h3>${m.nome}</h3>
                     <div class="card-meta">
-                        <span><strong>${m.marca}</strong>Marca</span>
+                        <span><strong>${normalizarMarca(m.marca)}</strong>Marca</span>
                         <span><strong>${m.ano}</strong>Ano</span>
                         <span><strong>${m.horas ? m.horas + 'h' : '—'}</strong>Horas</span>
                         <span><strong>${m.local ? m.local.replace('Região de ', '') : 'Consulte'}</strong>Região</span>
@@ -1223,6 +1254,7 @@
         window.scrollTo(0, 0);
 
         if (!maquina) {
+            definirRobots('noindex, nofollow');
             containerProduto.innerHTML = `
                 <div style="width: 100%; text-align: center; padding: 60px 20px;">
                     <h2 style="color: var(--gold-dark); margin-bottom: 20px;">Máquina não encontrada ou já vendida.</h2>
@@ -1277,7 +1309,7 @@
                 </div>
                 
                 <div class="especificacoes">
-                    <div class="espec"><small>Marca</small><strong>${maquina.marca}</strong></div>
+                    <div class="espec"><small>Marca</small><strong>${normalizarMarca(maquina.marca)}</strong></div>
                     <div class="espec"><small>Ano</small><strong>${maquina.ano}</strong></div>
                     <div class="espec"><small>Horas / Estado</small><strong>${maquina.horas ? maquina.horas + 'h' : 'Consulte'}</strong></div>
                     <div class="espec"><small>Local / Região</small><strong>${maquina.local ? maquina.local.replace('Região de ', '') : 'Consulte'}</strong></div>
