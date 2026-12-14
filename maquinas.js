@@ -180,6 +180,44 @@ const maquinas = [
         }
     },
     {
+        "id": 42,
+        "nome": "Trator Massey Ferguson 7318 - Tração 4x4 - 180cv",
+        "marca": "Massey Fergunson",
+        "ano": 2024,
+        "horas": 1200,
+        "preco": 450000,
+        "local": "Região de São Pedro dos Ferros-MG",
+        "imagens": [
+            "imagens/Massey Ferguson 7318.jpg.jpeg"
+        ],
+        "tipo": "Trator",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
+        "id": 43,
+        "nome": "Super Carregadeira SC 800 - BELL C Cabine Aberta",
+        "marca": "Implanor",
+        "ano": 2024,
+        "horas": 2031,
+        "preco": 350000,
+        "local": "Região de São Pedro dos Ferros-MG",
+        "imagens": [
+            "imagens/Super carregadeira SC 800-01.jpg.jpeg",
+            "imagens/Super carregadeira SC 800-02.jpg.jpeg",
+            "imagens/Super carregadeira SC 800-03.jpg.jpeg",
+            "imagens/Super carregadeira SC 800-04.jpg.jpeg",
+            "imagens/Super carregadeira SC 800-05.jpg.jpeg"
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
         "id": 7,
         "nome": "Trator Valtra A850 (Único Dono)",
         "marca": "Valtra",
