@@ -1,0 +1,40 @@
+name: Atualizar Feed Merchant e Sitemap
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "maquinas.js"
+      - "atualizar_feed_merchant.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gerar-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Rodar atualizar_feed_merchant.py
+        run: python atualizar_feed_merchant.py
+
+      - name: Enviar feed.xml e sitemap.xml atualizados ao GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.xml sitemap.xml
+          if git diff --staged --quiet; then
+            echo "Nenhuma alteração em feed.xml ou sitemap.xml."
+          else
+            git commit -m "Atualiza feed.xml e sitemap.xml automaticamente"
+            git push
+          fi
