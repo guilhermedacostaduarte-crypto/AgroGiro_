@@ -839,6 +839,57 @@ const maquinas = [
             "telefone": "16 99785-4876",
             "email": "contato.agrogiro@gmail.com"
         }
+    },
+    {
+        "id": 44,
+        "nome": "Pulverizador Jacto Advance 3000 - 18 metros de barra (Único Dono)",
+        "marca": "Jacto",
+        "ano": 2022,
+        "preco": 130000,
+        "local": "Região de Palestina-SP",
+        "imagens": [
+            "imagens/Jacto Advance 3000-01.jpg.jpeg",
+            "imagens/Jacto Advance 3000-02.jpg.jpeg",
+            "imagens/Jacto Advance 3000-03.jpg.jpeg",
+            "imagens/Jacto Advance 3000-04.jpg.jpeg",
+            "imagens/Jacto Advance 3000-05.jpg.jpeg",
+            "imagens/Jacto Advance 3000-06.jpg.jpeg",
+            "imagens/Jacto Advance 3000-07.jpg.jpeg",
+            "imagens/Jacto Advance 3000-08.jpg.jpeg",
+            "imagens/Jacto Advance 3000-09.jpg.jpeg"
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
+        "id": 45,
+        "nome": "Pulverizador Jacto Columbia 2000 - 18 metros",
+        "marca": "Jacto",
+        "ano": 2000,
+        "preco": 17000,
+        "local": "Região de Palestina-SP",
+        "imagens": [
+            "imagens/Jacto Columbia 2000-01.jpg.jpeg",
+            "imagens/Jacto Columbia 2000-02.jpg.jpeg",
+            "imagens/Jacto Columbia 2000-03.jpg.jpeg",
+            "imagens/Jacto Columbia 2000-04.jpg.jpeg",
+            "imagens/Jacto Columbia 2000-05.jpg.jpeg",
+            "imagens/Jacto Columbia 2000-06.jpg.jpeg",
+            "imagens/Jacto Columbia 2000-07.jpg.jpeg",
+            "imagens/Jacto Columbia 2000-08.jpg.jpeg",
+            "imagens/Jacto Columbia 2000-09.jpg.jpeg",
+            "imagens/Jacto Columbia 2000-10.jpg.jpeg",
+            "imagens/Jacto Columbia 2000-11.jpg.jpeg",
+            "imagens/Jacto Columbia 2000-12.jpg.jpeg"
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
     }
     
 ];
