@@ -41,6 +41,19 @@ def normalizar_titulo(titulo: str) -> str:
     return limpo
 
 
+def normalizar_marca_nome(marca: str) -> str:
+    limpa = " ".join(str(marca or "AgroGiro").strip().split())
+    if limpa.lower() == "massey fergunson":
+        return "Massey Ferguson"
+    return limpa
+
+
+def formatar_regiao_curta(local: str) -> str:
+    texto = " ".join(str(local or "Brasil").strip().split())
+    texto = re.sub(r"^Regi[aã]o\s+de\s+", "", texto, flags=re.IGNORECASE)
+    return texto or "Brasil"
+
+
 def url_foto(rel: str) -> str:
     limpo = rel.strip().lstrip("./")
     if limpo.startswith(("http://", "https://")):
@@ -63,13 +76,24 @@ def gerar_feed_e_sitemap():
 
     for m in maquinas:
         mid = m["id"]
-        nome = escape(normalizar_titulo(m["nome"]))
-        marca_raw = str(m.get("marca", "AgroGiro")).strip()
-        if marca_raw.lower() == "massey fergunson":
-            marca_raw = "Massey Ferguson"
+        nome_limpo = normalizar_titulo(m["nome"])
+        marca_raw = normalizar_marca_nome(m.get("marca", "AgroGiro"))
+        regiao_curta = formatar_regiao_curta(m.get("local", "Brasil"))
+        ano_str = str(m.get("ano", "")).strip()
+
+        # Título comercial enxuto com modelo, ano e região para buscas locais/nacionais
+        base_titulo = nome_limpo
+        if ano_str and ano_str not in base_titulo:
+            base_titulo = f"{base_titulo} ({ano_str})"
+        if regiao_curta and regiao_curta.lower() not in base_titulo.lower():
+            candidato = f"{base_titulo} - {regiao_curta}"
+            if len(candidato) <= 150:
+                base_titulo = candidato
+
+        nome = escape(base_titulo)
         marca = escape(marca_raw)
         tipo = escape(str(m.get("tipo", "Implementos")).strip())
-        ano = escape(str(m.get("ano", "")).strip())
+        ano = escape(ano_str)
         horas = f", {m['horas']} horas" if m.get("horas") else ""
         local = escape(str(m.get("local", "Brasil")).strip())
         preco = f"{float(m['preco']):.2f} BRL"
@@ -85,9 +109,9 @@ def gerar_feed_e_sitemap():
         extras_bloco = f"\n{extras}" if extras else ""
 
         desc = escape(
-            f"{normalizar_titulo(m['nome'])} usado à venda no Brasil. Marca {marca_raw}, "
-            f"ano {ano}{horas}, localizado na {m.get('local', 'Brasil')}. "
-            f"Negociação direta pelo WhatsApp na AgroGiro."
+            f"{nome_limpo} usado à venda com foco em Bauru, Marília, Ourinhos, Itaporanga, "
+            f"Franca, Jaboticabal (SP) e todo o Brasil. Marca {marca_raw}, ano {ano}{horas}, "
+            f"localizado na {m.get('local', 'Brasil')}. Negociação direta pelo WhatsApp na AgroGiro."
         )
 
         itens.append(
@@ -121,7 +145,7 @@ def gerar_feed_e_sitemap():
   <channel>
     <title>AgroGiro Máquinas Agrícolas Usadas</title>
     <link>{SITE_URL}/</link>
-    <description>Máquinas agrícolas usadas à venda em todo o Brasil com preço real: tratores, colheitadeiras, plantadeiras, pulverizadores e implementos. Negocie direto no WhatsApp.</description>
+    <description>Máquinas agrícolas usadas à venda em Bauru, Marília, Ourinhos, Itaporanga, Franca, Jaboticabal (SP) e todo o Brasil com preço real: tratores, colheitadeiras, plantadeiras, pulverizadores e implementos. Negocie direto no WhatsApp.</description>
 
 {chr(10).join(itens)}
 
