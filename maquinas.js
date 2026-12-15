@@ -239,22 +239,6 @@ const maquinas = [
         }
     },
     {
-        "id": 8,
-        "nome": "Trator Ford 7610 (Transmissão e motor revisados)",
-        "marca": "Ford",
-        "ano": 1990,
-        "preco": 95000,
-        "local": "Região de Marília-SP",
-        "imagens": [
-            "imagens/Ford7610.jpg.jpeg"
-        ],
-        "tipo": "Trator",
-        "vendedor": {
-            "telefone": "16 99785-4876",
-            "email": "contato.agrogiro@gmail.com"
-        }
-    },
-    {
         "id": 9,
         "nome": "Trator TS 110  - New Holland (Com Reversor)",
         "marca": "New Holland",
