@@ -447,6 +447,9 @@
         footer ul { list-style: none; }
         footer ul li { margin-bottom: 8px; }
         footer ul li a:hover { color: #fde68a; text-decoration: underline; }
+        .footer-socials { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; }
+        .footer-social-btn { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: var(--transition); }
+        .footer-social-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; transform: translateY(-2px); }
 
         /* ======================================================= */
         /* ESTILOS DA PÁGINA DE DETALHES DO PRODUTO (UNIFICADO)    */
@@ -836,6 +839,17 @@
                 </div>
             </div>
             <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center;">
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/agrogiro_maquinasagricolas/" class="footer-social-btn" target="_blank" rel="noopener" aria-label="Instagram AgroGiro">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61591246567362" class="footer-social-btn" target="_blank" rel="noopener" aria-label="Facebook AgroGiro">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@AgroGiroM%C3%A1quinasAgr%C3%ADcolas" class="footer-social-btn" target="_blank" rel="noopener" aria-label="YouTube AgroGiro">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
                 <p style="margin-bottom: 8px;"><a href="politica.html" style="color: rgba(255,255,255,0.85); text-decoration: underline;">Política de Intermediação e Condições de Venda</a></p>
                 <p>© <span id="ano"></span> AgroGiro. Todos os direitos reservados.</p>
             </div>
