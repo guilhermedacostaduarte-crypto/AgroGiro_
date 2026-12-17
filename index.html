@@ -39,18 +39,6 @@
     <title>AgroGiro: Compre e Venda Máquinas Agrícolas no Brasil</title>
     <meta name="description" content="AgroGiro: compre e venda máquinas agrícolas usadas com preço real em Bauru, Marília, Ourinhos, Itaporanga, Franca, Jaboticabal (SP) e todo o Brasil via WhatsApp!">
     <link rel="canonical" id="canonicalLink" href="https://agrogiro-multmarcas.com.br/">
-    <script>
-      (function() {
-        try {
-          var params = new URLSearchParams(window.location.search);
-          var id = params.get('id');
-          var link = document.getElementById('canonicalLink');
-          if (id && /^\d+$/.test(id) && link) {
-            link.setAttribute('href', 'https://agrogiro-multmarcas.com.br/?id=' + id);
-          }
-        } catch (e) {}
-      })();
-    </script>
     <link rel="alternate" hreflang="pt-BR" href="https://agrogiro-multmarcas.com.br/">
     <link rel="icon" href="imagens/logo.png.png">
 
@@ -251,7 +239,7 @@
         .logo-text { display: flex; flex-direction: column; justify-content: center; line-height: 1.1; min-width: 0; }
         .logo-text h1, .logo-text .logo-title { font-size: 1.4rem; color: var(--green-dark); line-height: 1.05; margin: 0 0 2px 0; padding: 0; font-weight: 700; display: block; }
         .logo-text small { font-size: 0.75rem; color: var(--muted); font-weight: 500; line-height: 1.15; margin: 0; padding: 0; display: block; }
-        
+
         .header-cta { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; background: var(--whatsapp); color: #fff; padding: 10px 20px; border-radius: 50px; font-weight: 600; font-size: 0.92rem; transition: var(--transition); }
         .header-cta:hover { background: var(--whatsapp-dark); transform: translateY(-1px); }
 
@@ -262,7 +250,7 @@
         .hero h1, .hero h2 { font-size: clamp(1.65rem, 4vw, 2.6rem); line-height: 1.2; margin-bottom: 16px; overflow-wrap: break-word; }
         .hero h1 span, .hero h2 span { color: #fde68a; }
         .hero-sub { font-size: 1rem; opacity: 0.92; margin-bottom: 24px; max-width: 520px; overflow-wrap: break-word; }
-        
+
         .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
         .btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid rgba(255,255,255,0.5); color: #fff; padding: 12px 24px; border-radius: 50px; font-weight: 600; transition: var(--transition); }
         .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
@@ -285,14 +273,14 @@
         .filtro-btn:hover { border-color: var(--green); color: var(--green); }
         .filtro-btn.ativo { background: var(--green); border-color: var(--green); color: #fff; }
         .filtro-select { padding: 10px 20px; border: 2px solid #e5e7eb; border-radius: 50px; background: var(--white); font-weight: 600; font-size: 0.9rem; cursor: pointer; color: var(--text); width: 100%; max-width: 400px; min-width: 0; text-align: center; outline: none; }
-        
+
         /* Grid de Máquinas (Estrutura Original Restaurada) */
         .maquinas { padding: 40px 0 80px; }
         .section-header { text-align: center; margin-bottom: 32px; }
         .section-header .eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); font-weight: 700; margin-bottom: 6px; }
         .section-header h2 { font-size: clamp(1.45rem, 3vw, 1.8rem); color: var(--green-dark); margin-bottom: 8px; }
         .section-header p { color: var(--muted); max-width: 560px; margin: 0 auto; font-size: 0.95rem; }
-        
+
         .maquinas-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -396,7 +384,7 @@
             line-height: 1.25; overflow-wrap: break-word; word-break: break-word; white-space: normal; margin-bottom: 2px;
         }
         .card .info .preco { font-size: 1.45rem; font-weight: 800; color: var(--gold); margin-top: auto; }
-        
+
         .card-footer { padding: 0 15px 15px; }
         .card .btn-detalhes { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--green-dark); color: #fff; padding: 14px 16px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; transition: var(--transition); width: 100%; min-height: 52px; cursor: pointer; border: none; }
         .card .btn-detalhes:hover { background: var(--green); }
@@ -460,17 +448,17 @@
         .produto-container { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px 0; align-items: flex-start; }
         .col-galeria { flex: 1.5; min-width: 0; width: 100%; }
         .col-detalhes { flex: 1; min-width: 0; width: 100%; position: sticky; top: 90px; }
-        
+
         /* GALERIA COM SETAS */
         .galeria-principal { width: 100%; aspect-ratio: 4 / 3; background: #eef2f0; border-radius: 12px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #e5e7eb; position: relative; }
         .galeria-principal img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
-        
+
         .galeria-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: none; border-radius: 50%; background: rgba(255,255,255,0.92); color: var(--green-dark); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: 0.2s; z-index: 2; opacity: 0; }
         .galeria-principal:hover .galeria-btn { opacity: 1; }
         .galeria-btn:hover { background: #fff; transform: translateY(-50%) scale(1.05); }
         .galeria-btn.prev { left: 10px; }
         .galeria-btn.next { right: 10px; }
-        
+
         .galeria-thumbs { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
         .galeria-thumbs::-webkit-scrollbar { height: 6px; }
         .galeria-thumbs::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
@@ -479,7 +467,7 @@
 
         .detalhes-header h2 { font-size: clamp(1.35rem, 3vw, 2.2rem); color: var(--green-dark); margin-bottom: 12px; line-height: 1.25; overflow-wrap: break-word; }
         .preco-box { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; color: var(--gold); margin-bottom: 24px; }
-        
+
         .especificacoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 30px; }
         .espec { min-width: 0; background: var(--white); padding: 16px; border-radius: 10px; border: 1px solid #e5e7eb; }
         .espec small { display: block; color: #6b7280; font-size: 0.75rem; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 4px; }
@@ -487,10 +475,10 @@
 
         .contato-box { background: var(--white); padding: 24px; border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
         .contato-box h3 { margin-bottom: 16px; color: var(--green-dark); font-size: 1.1rem; text-align: center; }
-        
+
         .btn-whats { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; background: var(--whatsapp); color: #fff; padding: 14px; border-radius: 8px; font-size: 1.05rem; font-weight: bold; margin-bottom: 24px; transition: 0.2s; text-align: center; }
         .btn-whats:hover { background: var(--whatsapp-dark); transform: translateY(-2px); }
-        
+
         .vendedor-info { display: flex; flex-direction: column; gap: 12px; color: #4b5563; font-size: 0.95rem; background: #f9fafb; padding: 16px; border-radius: 8px; border: 1px solid #f3f4f6; }
         .vendedor-info p { display: flex; align-items: center; gap: 12px; margin: 0; word-break: break-word; }
         .vendedor-info i { color: var(--green); font-size: 1.1rem; width: 20px; text-align: center; flex-shrink: 0; }
@@ -604,7 +592,7 @@
 
     <header>
         <div class="container header-inner">
-            <a href="index.html" class="logo" onclick="voltarParaCatalogo(event)">
+            <a href="./" class="logo" onclick="voltarParaCatalogo(event)">
                 <div class="logo-icon"><i class="fas fa-tractor"></i></div>
                 <div class="logo-text">
                     <h1>AgroGiro</h1>
@@ -622,13 +610,13 @@
             <div>
                 <h2>O equipamento certo para o seu campo, com <span>negociação segura</span></h2>
                 <p class="hero-sub">Compre ou anuncie tratores, colhedoras e implementos com preço real. Foco nas regiões de Bauru, Marília, Ourinhos, Itaporanga, Franca, Jaboticabal (SP) e atendimento direto no WhatsApp para todo o Brasil.</p>
-                
+
                 <div class="hero-actions">
                     <a href="#maquinas" class="btn-outline"><i class="fas fa-search"></i> Explorar catálogo</a>
                     <a href="https://wa.me/5516997854876?text=Ol%C3%A1%21%20Gostaria%20de%20anunciar%20minha%20m%C3%A1quina%20na%20AgroGiro%20de%20forma%20gratuita.%20Como%20funciona%3F" class="btn-gold" target="_blank" onclick="return gtag_report_conversion('https://wa.me/5516997854876?text=Ol%C3%A1%21%20Gostaria%20de%20anunciar%20minha%20m%C3%A1quina%20na%20AgroGiro%20de%20forma%20gratuita.%20Como%20funciona%3F');"><i class="fab fa-whatsapp"></i> Anunciar Grátis</a>
                 </div>
             </div>
-            
+
             <div class="hero-card">
                 <h3><i class="fas fa-chart-line"></i>Por que produtores escolhem a AgroGiro</h3>
                 <div class="hero-stats">
@@ -664,50 +652,11 @@
             <p>Clique em Ver Detalhes para fotos em alta resolução e o contato do vendedor.</p>
         </div>
         <div class="maquinas-grid" id="maquinasGrid"></div>
+        <!-- INICIO_NOSCRIPT_MAQUINAS -->
         <noscript>
-            <ul>
-                <li><a href="?id=1">Trator John Deere 8270R (Transmissão e motor revisados em 2026) - Único dono - 2018 - Botucatu-SP - R$ 580.000</a></li>
-                <li><a href="?id=2">Pulverizador Uniport 2500 Star - 24 metros de barra (Único dono) - 2013 - Bauru-SP - R$ 420.000</a></li>
-                <li><a href="?id=3">Trator Valtra BH 194 HiTech (Único dono) - 2019 - Marília-SP - R$ 420.000</a></li>
-                <li><a href="?id=5">Trator Massey Ferguson 4707 (Tração central - Reversor Eletro-hidráulico - Super Redutor - Único dono) - 2023 - Duartina-SP - R$ 225.000</a></li>
-                <li><a href="?id=6">Pulverizador Uniport 3030 - 32 metros de barra (Sistema Bico a Bico) - 2021 - Itaporanga-SP - R$ 1.030.000</a></li>
-                <li><a href="?id=40">Trator Massey Ferguson 292 Advanced - 2004 - Bauru-SP - R$ 136.000</a></li>
-                <li><a href="?id=41">Trator New Holland TM135 - Tração 4x4 - 2008 - Ourinhos-SP - R$ 135.000</a></li>
-                <li><a href="?id=42">Trator Massey Ferguson 7318 - Tração 4x4 - 180cv - 2024 - Franca-SP - R$ 450.000</a></li>
-                <li><a href="?id=43">Super Carregadeira SC 800 - BELL C Cabine Aberta - 2024 - Jaboticabal-SP - R$ 350.000</a></li>
-                <li><a href="?id=7">Trator Valtra A850 (Único Dono) - 2012 - Bauru-SP - R$ 105.000</a></li>
-                <li><a href="?id=8">Trator Ford 7610 (Transmissão e motor revisados) - 1990 - Marília-SP - R$ 95.000</a></li>
-                <li><a href="?id=9">Trator TS 110 - New Holland (Com Reversor) - 2004 - Ourinhos-SP - R$ 100.000</a></li>
-                <li><a href="?id=10">Colheitadeira John Deere S440 + Plataforma de Corte 625F - 25 Pés (Colhedora de Soja) - Único dono - 2017 - Botucatu-SP - R$ 540.000</a></li>
-                <li><a href="?id=11">Pulverizador Jacto Condor 800 - Barra de 14 metros (Elétrico eletrônico, 4 sessões) - 2024 - Bauru-SP - R$ 70.000</a></li>
-                <li><a href="?id=14">Plantadora Adubadora de Soja COP CA 9/9 - 2019 - Botucatu-SP - R$ 165.000</a></li>
-                <li><a href="?id=15">CARREGADEIRA CBT 8060 4X4 - 1990 - Bauru-SP - R$ 110.000</a></li>
-                <li><a href="?id=16">Plantadeira de Cana TT 8022BT (Automatizada) - 2023 - Jaboticabal-SP - R$ 430.000</a></li>
-                <li><a href="?id=17">Plantadeira de Cana TT 8022 (Automatizada) - 2020 - Jaboticabal-SP - R$ 375.000</a></li>
-                <li><a href="?id=18">Plantadeira de Cana DMB - 2009 - Franca-SP - R$ 270.000</a></li>
-                <li><a href="?id=19">TRANSBORDO SE 10500 - 2011 - Bauru-SP - R$ 40.000</a></li>
-                <li><a href="?id=20">CARRETA SULCADORA TORTA 150MM - 2023 - Franca-SP - R$ 130.000</a></li>
-                <li><a href="?id=21">Plantadeira Valtra Hitech 11 linhas - Espaçamento 0,6m (60cm) - 2012 - Marília-SP - R$ 110.000</a></li>
-                <li><a href="?id=22">DISTRIBUIDOR DE FERTILIZANTES IPACOL DFD 1300 - 2020 - Ourinhos-SP - R$ 10.000</a></li>
-                <li><a href="?id=23">DISTRIBUIDOR DE TORTA DAMASCENO - 2005 - Bauru-SP - R$ 28.000</a></li>
-                <li><a href="?id=24">Arado Aiveca 4 bicos - Tatu Marchesan - 2023 - Itaporanga-SP - R$ 16.000</a></li>
-                <li><a href="?id=25">Arado Aiveca 3 bicos - Tatu Marchesan - 2023 - Itaporanga-SP - R$ 14.000</a></li>
-                <li><a href="?id=26">Arrancadeira de Mandioca e Batata - 2025 - Marília-SP - R$ 45.000</a></li>
-                <li><a href="?id=27">Trator Valtra A52s (57cv) - 2022 - Bauru-SP - R$ 124.000</a></li>
-                <li><a href="?id=28">Trator Valtra BM 125 (Cabine Original) - 2013 - Ourinhos-SP - R$ 150.000</a></li>
-                <li><a href="?id=29">Trator Massey Ferguson 6713 - 2020 - Franca-SP - R$ 235.000</a></li>
-                <li><a href="?id=30">Trator Massey Ferguson 290 (Original/3 Alavancas) - 1994 - Itaporanga-SP - R$ 90.000</a></li>
-                <li><a href="?id=31">PÁ CARREGADEIRA VOLVO LF70 - 2013 - Botucatu-SP - R$ 305.000</a></li>
-                <li><a href="?id=32">Bobcat E35 (Único Dono) - 2018 - Bauru-SP - R$ 185.000</a></li>
-                <li><a href="?id=33">Trator Valtra BM110 - 2004 - Marília-SP - R$ 110.000</a></li>
-                <li><a href="?id=34">Trator MF 4275 - Lâmina e concha com bomba independente (Único Dono) - 2013 - Jaboticabal-SP - R$ 155.000</a></li>
-                <li><a href="?id=35">Plantadeira Fankhauser 5030 9 linhas - 45cm (Micron Instalado) - 2008 - Itaporanga-SP - R$ 53.000</a></li>
-                <li><a href="?id=36">Distribuidor de Adubo e Calcário - Tatu DCA2 7500 - Esteira 80cm (Único dono) - 2013 - Ourinhos-SP - R$ 30.000</a></li>
-                <li><a href="?id=37">Afofador Duplo de Mandioca - 2019/2020 - Marília-SP - R$ 33.000</a></li>
-                <li><a href="?id=38">Roçadeira Dupla Tatu - 2020 - Bauru-SP - R$ 34.000</a></li>
-                <li><a href="?id=39">Pulverizador Jacto Advance 3000 - 24 metros de barra (GPS LB1100 e Corte de Seção - Cardan Grande Angular) - 2017 - Franca-SP - R$ 112.000</a></li>
-            </ul>
+            <p>Ative o JavaScript para usar os filtros interativos ou rode <code>python gerar_paginas_seo.py</code> para atualizar a lista estática do catálogo.</p>
         </noscript>
+        <!-- FIM_NOSCRIPT_MAQUINAS -->
         <div class="paginacao" id="paginacao"></div>
     </section>
 
@@ -858,25 +807,25 @@
 </div>
 
 <!-- ======================================================= -->
-<!-- VISÃO 2: PÁGINA DE DETALHES DO PRODUTO                  -->
+<!-- VISÃO 2: FALLBACK PARA LINKS ANTIGOS (?id=X)            -->
 <!-- ======================================================= -->
 <div id="paginaProduto" style="display: none;">
     <header>
         <div class="container header-inner">
-            <a href="index.html" class="logo" onclick="voltarParaCatalogo(event)">
+            <a href="./" class="logo" onclick="voltarParaCatalogo(event)">
                 <div class="logo-icon"><i class="fas fa-tractor"></i></div>
                 <div class="logo-text">
                     <h1>AgroGiro</h1>
                     <small>Máquinas agrícolas de confiança</small>
                 </div>
             </a>
-            <a href="index.html" class="btn-voltar" onclick="voltarParaCatalogo(event)"><i class="fas fa-arrow-left"></i> Voltar</a>
+            <a href="./" class="btn-voltar" onclick="voltarParaCatalogo(event)"><i class="fas fa-arrow-left"></i> Voltar</a>
         </div>
     </header>
 
     <div class="container produto-container" id="conteudoProduto">
         <div style="width: 100%; text-align: center; padding: 60px 0;">
-            <h2 style="color: var(--green-dark);">Carregando máquina...</h2>
+            <h2 style="color: var(--green-dark);">Redirecionando para a página da máquina...</h2>
         </div>
     </div>
 </div>
@@ -907,6 +856,23 @@
 
     let imagemAtualIndex = 0;
     let imagensGaleria = [];
+
+    function gerarSlugMaquina(m) {
+        var base = String(m.nome || 'maquina').replace(/\([^)]*\)/g, ' ').trim();
+        var slug = base
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, 60)
+            .replace(/-+$/g, '');
+        return (slug || 'maquina') + '-id' + m.id + '.html';
+    }
+
+    function urlPaginaMaquina(m) {
+        return 'maquinas/' + gerarSlugMaquina(m);
+    }
 
     function baseUrl() {
         var path = window.location.pathname;
@@ -966,7 +932,7 @@
     }
 
     // =======================================================
-    // SEO TÉCNICO NACIONAL DINÂMICO (SCHEMA.ORG + META TAGS)
+    // SEO TÉCNICO NACIONAL (SCHEMA.ORG APONTANDO PARA PÁGINAS HTML)
     // =======================================================
     function atualizarSchemaCatalogoOuProduto(dados) {
         var script = document.getElementById('schemaDinamicoSeo');
@@ -1000,7 +966,7 @@
     }
 
     function montarSchemaProduto(m) {
-        var urlProduto = SITE_URL + '?id=' + m.id;
+        var urlProduto = SITE_URL + urlPaginaMaquina(m);
         var marcaNormalizada = normalizarMarca(m.marca);
         var imgsAbsolutas = obterImagens(m).map(function(src) {
             if (src.indexOf('http://') === 0 || src.indexOf('https://') === 0) return src;
@@ -1079,54 +1045,10 @@
                 return {
                     "@type": "ListItem",
                     "position": idx + 1,
-                    "url": SITE_URL + '?id=' + m.id,
+                    "url": SITE_URL + urlPaginaMaquina(m),
                     "item": montarSchemaProduto(m)
                 };
             })
-        });
-    }
-
-    function aplicarSeoProduto(m) {
-        definirRobots('index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
-        var precoFmt = m.preco.toLocaleString('pt-BR');
-        var urlProduto = SITE_URL + '?id=' + m.id;
-        var primeiraImg = obterImagens(m)[0];
-        var imgAbs = primeiraImg ? encodeURI(SITE_URL + primeiraImg.replace(/^\.\//, '')).replace(/#/g, '%23') : (SITE_URL + 'imagens/logo.png.png');
-        var localCurto = regiaoCurta(m.local);
-        var titulo = m.nome.trim() + ' (' + m.ano + ') - ' + localCurto + ' - R$ ' + precoFmt + ' | AgroGiro';
-        var desc = m.nome.trim() + ' usado em ' + localCurto + ', ano ' + m.ano + (m.horas ? ', ' + m.horas + 'h' : '') + ' por R$ ' + precoFmt + '. Foco em SP e todo o Brasil no WhatsApp!';
-
-        atualizarMetaTagsDinamicas(titulo, desc, urlProduto, imgAbs);
-
-        var prodSchema = montarSchemaProduto(m);
-        atualizarSchemaCatalogoOuProduto({
-            "@context": "https://schema.org",
-            "@graph": [
-                prodSchema,
-                {
-                    "@type": "BreadcrumbList",
-                    "itemListElement": [
-                        {
-                            "@type": "ListItem",
-                            "position": 1,
-                            "name": "Máquinas Agrícolas Usadas",
-                            "item": SITE_URL
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 2,
-                            "name": m.tipo,
-                            "item": SITE_URL + "#maquinas"
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 3,
-                            "name": m.nome.trim(),
-                            "item": urlProduto
-                        }
-                    ]
-                }
-            ]
         });
     }
 
@@ -1230,7 +1152,7 @@
         let paginaItens = filtradas.slice(inicio, inicio + ITENS_POR_PAGINA);
 
         grid.innerHTML = '';
-        
+
         if(paginaItens.length === 0) {
             grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #6b7280;">Nenhuma máquina encontrada.</div>';
             paginacaoContainer.innerHTML = '';
@@ -1240,9 +1162,10 @@
         paginaItens.forEach((m, idx) => {
             let imagens = obterImagens(m);
             let carouselId = 'c-' + paginaAtual + '-' + idx;
+            let linkPagina = urlPaginaMaquina(m);
             let card = document.createElement('article');
             card.className = 'card';
-            
+
             card.innerHTML =
                 criarCarousel(carouselId, imagens, m.nome, m.tipo) +
                 `<div class="info">
@@ -1256,7 +1179,7 @@
                     <p class="preco">R$ ${m.preco.toLocaleString('pt-BR')}</p>
                 </div>
                 <div class="card-footer">
-                    <a href="?id=${m.id}" class="btn-detalhes" onclick="abrirProduto(${m.id}, event)">
+                    <a href="${linkPagina}" class="btn-detalhes">
                         <i class="fas fa-search"></i> Ver Detalhes
                     </a>
                 </div>`;
@@ -1283,147 +1206,39 @@
     }
 
     // =======================================================
-    // FUNÇÕES DE EXIBIÇÃO DA PÁGINA DE PRODUTO (UNIFICADA)
+    // COMPATIBILIDADE COM LINKS ANTIGOS (?id=X)
     // =======================================================
-    function mostrarDetalhesProduto(produtoId) {
-        const maquina = maquinas.find(m => m.id === parseInt(produtoId));
-        paginaCatalogo.style.display = 'none';
-        paginaProduto.style.display = 'block';
-        window.scrollTo(0, 0);
-
-        if (!maquina) {
-            definirRobots('noindex, nofollow');
-            containerProduto.innerHTML = `
-                <div style="width: 100%; text-align: center; padding: 60px 20px;">
-                    <h2 style="color: var(--gold-dark); margin-bottom: 20px;">Máquina não encontrada ou já vendida.</h2>
-                    <a href="index.html" class="btn-voltar" onclick="voltarParaCatalogo(event)" style="display: inline-block;">Voltar ao Catálogo</a>
-                </div>
-            `;
+    function redirecionarOuMostrarIndisponivel(produtoId) {
+        const maquina = maquinas.find(m => m.id === parseInt(produtoId, 10));
+        if (maquina) {
+            var destinoRelativo = urlPaginaMaquina(maquina);
+            var canonical = document.getElementById('canonicalLink');
+            if (canonical) canonical.setAttribute('href', SITE_URL + destinoRelativo);
+            window.location.replace(destinoRelativo);
             return;
         }
 
-        aplicarSeoProduto(maquina);
-
-        imagemAtualIndex = 0;
-        imagensGaleria = maquina.imagens && maquina.imagens.length > 0 ? maquina.imagens.map(urlImagem) : [];
-        let htmlImagens = '';
-        let htmlThumbs = '';
-        
-        if(imagensGaleria.length > 0) {
-            htmlImagens = `
-                <button class="galeria-btn prev" onclick="navegarGaleria(-1)"><i class="fas fa-chevron-left"></i></button>
-                <img src="${imagensGaleria[0]}" id="imgPrincipal" alt="${maquina.nome.trim()} usado à venda no Brasil - AgroGiro" onerror="this.src='https://via.placeholder.com/800x600/eef2f0/1b4332?text=Foto+Indisponivel'">
-                <button class="galeria-btn next" onclick="navegarGaleria(1)"><i class="fas fa-chevron-right"></i></button>
-            `;
-            
-            imagensGaleria.forEach((img, index) => {
-                let ativo = index === 0 ? 'ativo' : '';
-                htmlThumbs += `<img src="${img}" alt="${maquina.nome.trim()} - foto ${index + 1}" class="thumb ${ativo}" id="thumb-${index}" onclick="mudarImagem(${index})" loading="lazy" decoding="async" onerror="this.style.display='none'">`;
-            });
-        } else {
-            htmlImagens = `<div style="padding:40px; color:#999; text-align:center;">Sem fotos disponíveis</div>`;
-        }
-
-        let telVendedor = maquina.vendedor ? maquina.vendedor.telefone : '5516997854876';
-        let telLimpo = telVendedor.replace(/\D/g, ''); 
-        if (!telLimpo.startsWith('55')) telLimpo = '55' + telLimpo;
-        
-        let linkWhatsComprar = `https://wa.me/${telLimpo}?text=` + encodeURIComponent(`Olá! Tenho interesse na máquina (ID: ${maquina.id}) ${maquina.nome} por R$ ${maquina.preco.toLocaleString('pt-BR')}. Pode me dar mais detalhes?`);
-
+        paginaCatalogo.style.display = 'none';
+        paginaProduto.style.display = 'block';
+        window.scrollTo(0, 0);
+        definirRobots('noindex, nofollow');
         containerProduto.innerHTML = `
-            <div class="col-galeria">
-                <div class="galeria-principal">
-                    ${htmlImagens}
-                </div>
-                <div class="galeria-thumbs" id="thumbsContainer">
-                    ${htmlThumbs}
-                </div>
-            </div>
-            
-            <div class="col-detalhes">
-                <div class="detalhes-header">
-                    <h2>${maquina.nome}</h2>
-                    <div class="preco-box">R$ ${maquina.preco.toLocaleString('pt-BR')}</div>
-                </div>
-                
-                <div class="especificacoes">
-                    <div class="espec"><small>Marca</small><strong>${normalizarMarca(maquina.marca)}</strong></div>
-                    <div class="espec"><small>Ano</small><strong>${maquina.ano}</strong></div>
-                    <div class="espec"><small>Horas / Estado</small><strong>${maquina.horas ? maquina.horas + 'h' : 'Consulte'}</strong></div>
-                    <div class="espec"><small>Local / Região</small><strong>${maquina.local ? maquina.local.replace('Região de ', '') : 'Consulte'}</strong></div>
-                </div>
-
-                <div class="contato-box">
-                    <h3>Gostou desta máquina?</h3>
-                    <a href="${linkWhatsComprar}" class="btn-whats" target="_blank" onclick="return gtag_report_conversion('${linkWhatsComprar}');">
-                        <i class="fab fa-whatsapp"></i> Falar sobre esta máquina
-                    </a>
-                    
-                    <div class="vendedor-info">
-                        <p><i class="fas fa-phone-alt"></i> ${telVendedor}</p>
-                        <p><i class="fas fa-envelope"></i> ${maquina.vendedor ? maquina.vendedor.email : 'contato.agrogiro@gmail.com'}</p>
-                    </div>
-                </div>
+            <div style="width: 100%; text-align: center; padding: 60px 20px;">
+                <h2 style="color: var(--gold-dark); margin-bottom: 20px;">Máquina não encontrada ou já vendida.</h2>
+                <a href="./" class="btn-voltar" onclick="voltarParaCatalogo(event)" style="display: inline-block;">Voltar ao Catálogo</a>
             </div>
         `;
-    }
-
-    function abrirProduto(id, event) {
-        if (event) event.preventDefault();
-        try {
-            window.history.pushState({ id: id }, '', '?id=' + id);
-        } catch (e) {}
-        mostrarDetalhesProduto(id);
     }
 
     function voltarParaCatalogo(event) {
         if (event) event.preventDefault();
         try {
-            window.history.pushState({}, '', window.location.pathname);
+            window.history.pushState({}, '', './');
         } catch (e) {}
         paginaProduto.style.display = 'none';
         paginaCatalogo.style.display = 'block';
         aplicarSeoHome();
     }
-
-    function mudarImagem(index) {
-        if(index < 0 || index >= imagensGaleria.length) return;
-        imagemAtualIndex = index;
-        
-        let imgPrincipal = document.getElementById('imgPrincipal');
-        if(imgPrincipal) {
-            imgPrincipal.src = imagensGaleria[index];
-            
-            document.querySelectorAll('.thumb').forEach(t => t.classList.remove('ativo'));
-            let thumbAtivo = document.getElementById(`thumb-${index}`);
-            if(thumbAtivo) {
-                thumbAtivo.classList.add('ativo');
-                thumbAtivo.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-            }
-        }
-    }
-    
-    function navegarGaleria(direcao) {
-        let novoIndex = imagemAtualIndex + direcao;
-        
-        if (novoIndex >= imagensGaleria.length) novoIndex = 0;
-        if (novoIndex < 0) novoIndex = imagensGaleria.length - 1;
-        
-        mudarImagem(novoIndex);
-    }
-
-    // Suporte ao botão "Voltar" do navegador ou celular
-    window.addEventListener('popstate', function() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const id = urlParams.get('id');
-        if (id) {
-            mostrarDetalhesProduto(id);
-        } else {
-            paginaProduto.style.display = 'none';
-            paginaCatalogo.style.display = 'block';
-            aplicarSeoHome();
-        }
-    });
 
     // Interação do FAQ
     document.querySelectorAll('.faq-pergunta').forEach(function(item) {
@@ -1436,11 +1251,11 @@
     popularMarcas();
     renderizar();
 
-    // Verifica se a URL já abriu com ?id=X direto para uma máquina
+    // Se abrir com link antigo (?id=X), encaminha para a página HTML própria da máquina
     const urlParamsInicial = new URLSearchParams(window.location.search);
     const idInicial = urlParamsInicial.get('id');
     if (idInicial) {
-        mostrarDetalhesProduto(idInicial);
+        redirecionarOuMostrarIndisponivel(idInicial);
     } else {
         aplicarSeoHome();
     }
