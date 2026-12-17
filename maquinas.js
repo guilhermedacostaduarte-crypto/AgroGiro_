@@ -136,6 +136,26 @@ const maquinas = [
         }
     },
     {
+        "id": 40,
+        "nome": "Trator Massey Ferguson 292 Advanced",
+        "marca": "Massey Ferguson",
+        "ano": 2004,
+        "horas": 3700,
+        "preco": 136000,
+        "local": "Região de Itaporanga-SP",
+        "imagens": [
+            "imagens/Massey Fergunson 292-01.jpg.jpeg",
+            "imagens/Massey Fergunson 292-02.jpg.jpeg",
+            "imagens/Massey Fergunson 292-03.jpg.jpeg",
+            "imagens/Massey Fergunson 292-04.jpg.jpeg"
+        ],
+        "tipo": "Trator",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
         "id": 41,
         "nome": "Trator New Holland TM135 - Tração 4x4",
         "marca": "New Holland",
