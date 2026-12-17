@@ -8,20 +8,20 @@ from urllib.parse import quote
 from xml.sax.saxutils import escape as xml_escape
 
 # ==============================================================================
-# CONFIGURAÇÕES PRINCIPAIS - GERADOR SEO + SITEMAP + FEED MERCHANT (AGROGIRO)
+# CONFIGURAÇÕES PRINCIPAIS - GERADOR SEO + SITEMAP + FEED.XML (AGROGIRO)
 # ==============================================================================
 BASE_DIR = Path(__file__).resolve().parent
 ARQUIVO_MAQUINAS = BASE_DIR / "maquinas.js"
 ARQUIVO_INDEX = BASE_DIR / "index.html"
 PASTA_MAQUINAS = BASE_DIR / "maquinas"
 ARQUIVO_SITEMAP = BASE_DIR / "sitemap.xml"
-ARQUIVO_FEED_MERCHANT = BASE_DIR / "feed_merchant.xml"
+ARQUIVO_FEED_XML = BASE_DIR / "feed.xml"
 
 SITE_URL = "https://agrogiro-multmarcas.com.br"
 TELEFONE_PADRAO = "5516997854876"
 EMAIL_PADRAO = "contato.agrogiro@gmail.com"
 
-PAGINAS_INSTITUCIONAIS_ORDEM = [
+PAGINAS_CATEGORIA_ORDEM = [
     "tratores-usados.html",
     "tratores-massey-ferguson.html",
     "tratores-valtra.html",
@@ -31,7 +31,6 @@ PAGINAS_INSTITUCIONAIS_ORDEM = [
     "implementos-tatu-marchesan.html",
     "implementos-usados.html",
     "politica.html",
-    "links.html",
 ]
 
 
@@ -134,6 +133,12 @@ def extrair_imagens(maquina: dict) -> list[str]:
     return ["imagens/logo.png.png"]
 
 
+def montar_titulo_produto_limpo(nome: str, ano: str, local_curto: str) -> str:
+    if ano and ano not in nome:
+        return f"{nome} ({ano}) - {local_curto}"
+    return f"{nome} - {local_curto}"
+
+
 # ==============================================================================
 # 2. GERAÇÃO DAS PÁGINAS HTML INDIVIDUAIS POR MÁQUINA (maquinas/<slug>.html)
 # ==============================================================================
@@ -169,11 +174,13 @@ def montar_html_maquina(maquina: dict, slug: str, relacionadas: list[tuple[dict,
     )
     link_whats = f"https://wa.me/{tel_limpo}?text={quote(msg_whats)}"
 
-    titulo_seo = f"{nome} ({ano}) - {local_curto} - R$ {preco_int} | AgroGiro"
+    titulo_base = montar_titulo_produto_limpo(nome, ano, local_curto)
+    titulo_seo = f"{titulo_base} - R$ {preco_int} | AgroGiro"
     desc_seo = (
-        f"{nome} usado à venda em {local_curto}, marca {marca}, ano {ano}"
+        f"{nome} usado à venda com foco em Bauru, Marília, Ourinhos, Itaporanga, Franca, "
+        f"Jaboticabal (SP) e todo o Brasil. Marca {marca}, ano {ano}"
         + (f", {horas} horas" if horas else "")
-        + f", por {preco_fmt}. Fotos reais e negociação direta pelo WhatsApp na AgroGiro."
+        + f", localizado na {local_completo}. Preço: {preco_fmt}. Negociação direta pelo WhatsApp na AgroGiro."
     )
 
     schema_obj = {
@@ -615,17 +622,17 @@ def montar_html_maquina(maquina: dict, slug: str, relacionadas: list[tuple[dict,
 
 
 # ==============================================================================
-# 3. SITEMAP.XML + FEED_MERCHANT.XML + ATUALIZAÇÃO DO NOSCRIPT DO INDEX.HTML
+# 3. SITEMAP.XML + FEED.XML + ATUALIZAÇÃO DO NOSCRIPT DO INDEX.HTML
 # ==============================================================================
 def gerar_sitemap(maquinas_com_slug: list[tuple[dict, str]]):
     hoje = datetime.now().strftime("%Y-%m-%d")
     urls = [
-        (f"{SITE_URL}/", "daily", "1.0"),
+        (f"{SITE_URL}/", "1.0"),
     ]
 
-    ignorados = {"index.html", "404.html"}
+    ignorados = {"index.html", "404.html", "links.html"}
     paginas_raiz = []
-    for nome_arq in PAGINAS_INSTITUCIONAIS_ORDEM:
+    for nome_arq in PAGINAS_CATEGORIA_ORDEM:
         if (BASE_DIR / nome_arq).exists():
             paginas_raiz.append(nome_arq)
 
@@ -636,21 +643,20 @@ def gerar_sitemap(maquinas_com_slug: list[tuple[dict, str]]):
         paginas_raiz.append(nome)
 
     for nome_arq in paginas_raiz:
-        prio = "0.6" if nome_arq in {"politica.html", "links.html"} else "0.8"
-        urls.append((f"{SITE_URL}/{nome_arq}", "weekly", prio))
+        prio = "0.4" if nome_arq == "politica.html" else "0.8"
+        urls.append((f"{SITE_URL}/{nome_arq}", prio))
 
     for _, slug in maquinas_com_slug:
-        urls.append((f"{SITE_URL}/maquinas/{slug}", "weekly", "0.9"))
+        urls.append((f"{SITE_URL}/maquinas/{slug}", "0.9"))
 
     linhas = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
-    for loc, freq, prio in urls:
+    for loc, prio in urls:
         linhas.append("  <url>")
         linhas.append(f"    <loc>{xml_escape(loc)}</loc>")
         linhas.append(f"    <lastmod>{hoje}</lastmod>")
-        linhas.append(f"    <changefreq>{freq}</changefreq>")
         linhas.append(f"    <priority>{prio}</priority>")
         linhas.append("  </url>")
     linhas.append("</urlset>")
@@ -659,23 +665,25 @@ def gerar_sitemap(maquinas_com_slug: list[tuple[dict, str]]):
     print(f"[OK] sitemap.xml gerado com {len(urls)} URLs reais (zero ?id=).")
 
 
-def gerar_feed_merchant(maquinas_com_slug: list[tuple[dict, str]]):
+def gerar_feed_xml(maquinas_com_slug: list[tuple[dict, str]]):
     linhas = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">',
+        '<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">',
         "  <channel>",
         "    <title>AgroGiro Máquinas Agrícolas Usadas</title>",
         f"    <link>{SITE_URL}/</link>",
-        "    <description>Catálogo de tratores, colheitadeiras, pulverizadores e implementos agrícolas usados no Brasil.</description>",
+        "    <description>Máquinas agrícolas usadas à venda em Bauru, Marília, Ourinhos, Itaporanga, Franca, Jaboticabal (SP) e todo o Brasil com preço real: tratores, colheitadeiras, plantadeiras, pulverizadores e implementos. Negocie direto no WhatsApp.</description>",
+        "",
     ]
 
     for m, slug in maquinas_com_slug:
         nome = str(m.get("nome") or "Máquina Agrícola").strip()
         marca = normalizar_marca(m.get("marca"))
-        tipo = str(m.get("tipo") or "Máquinas Agrícolas").strip()
+        tipo = str(m.get("tipo") or "Implementos").strip()
         ano = str(m.get("ano") or "Consulte").strip()
         horas = m.get("horas")
-        local_curto = regiao_curta(m.get("local") or "Brasil")
+        local_completo = str(m.get("local") or "Brasil").strip()
+        local_curto = regiao_curta(local_completo)
         preco_num = float(m.get("preco") or 0)
         link = f"{SITE_URL}/maquinas/{slug}"
 
@@ -683,12 +691,12 @@ def gerar_feed_merchant(maquinas_com_slug: list[tuple[dict, str]]):
         img_principal = imgs_abs[0]
         imgs_extras = imgs_abs[1:10]
 
-        titulo_feed = f"{nome} ({ano}) - {local_curto}"[:150]
+        titulo_feed = montar_titulo_produto_limpo(nome, ano, local_curto)[:150]
         desc_feed = (
-            f"{nome} usado à venda em {local_curto}. Marca {marca}, ano {ano}"
-            + (f", {horas} horas trabalhadas" if horas else "")
-            + f". Preço: {formatar_preco_centavos(preco_num)}. "
-            "Procedência verificada e negociação direta pelo WhatsApp (16) 99785-4876 na AgroGiro."
+            f"{nome} usado à venda com foco em Bauru, Marília, Ourinhos, Itaporanga, Franca, "
+            f"Jaboticabal (SP) e todo o Brasil. Marca {marca}, ano {ano}"
+            + (f", {horas} horas" if horas else "")
+            + f", localizado na {local_completo}. Negociação direta pelo WhatsApp na AgroGiro."
         )
 
         linhas.append("    <item>")
@@ -705,21 +713,24 @@ def gerar_feed_merchant(maquinas_com_slug: list[tuple[dict, str]]):
         linhas.append(f"      <g:price>{preco_num:.2f} BRL</g:price>")
         linhas.append("      <g:condition>used</g:condition>")
         linhas.append(f"      <g:brand>{xml_escape(marca)}</g:brand>")
-        linhas.append(f"      <g:mpn>AGROGIRO-{m['id']}</g:mpn>")
-        linhas.append("      <g:identifier_exists>no</g:identifier_exists>")
-        linhas.append(
-            "      <g:google_product_category>Business &amp; Industrial &gt; Agriculture</g:google_product_category>"
-        )
+        linhas.append("      <g:identifier_exists>false</g:identifier_exists>")
+        linhas.append("      <g:google_product_category>112</g:google_product_category>")
         linhas.append(
             f"      <g:product_type>{xml_escape(f'Máquinas Agrícolas Usadas > {tipo}')}</g:product_type>"
         )
+        linhas.append("      <g:shipping>")
+        linhas.append("        <g:country>BR</g:country>")
+        linhas.append("        <g:service>Retirada no local / Frete a combinar</g:service>")
+        linhas.append("        <g:price>0.00 BRL</g:price>")
+        linhas.append("      </g:shipping>")
         linhas.append("    </item>")
 
+    linhas.append("")
     linhas.append("  </channel>")
     linhas.append("</rss>")
 
-    ARQUIVO_FEED_MERCHANT.write_text("\n".join(linhas) + "\n", encoding="utf-8")
-    print(f"[OK] feed_merchant.xml gerado com {len(maquinas_com_slug)} máquinas.")
+    ARQUIVO_FEED_XML.write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    print(f"[OK] feed.xml atualizado com {len(maquinas_com_slug)} máquinas (links HTML reais).")
 
 
 def atualizar_noscript_index(maquinas_com_slug: list[tuple[dict, str]]):
@@ -774,14 +785,12 @@ def main():
     maquinas_com_slug = [(m, gerar_slug_maquina(m)) for m in maquinas]
     slugs_ativos = {slug for _, slug in maquinas_com_slug}
 
-    # Remove páginas de máquinas que já foram vendidas/retiradas do maquinas.js
     removidas = 0
     for antigo in PASTA_MAQUINAS.glob("*.html"):
         if antigo.name not in slugs_ativos:
             antigo.unlink()
             removidas += 1
 
-    # Gera todas as páginas físicas das máquinas ativas
     for m, slug in maquinas_com_slug:
         mesmo_tipo = [
             (om, oslug)
@@ -804,10 +813,10 @@ def main():
         print(f"[OK] {removidas} página(s) antiga(s) de máquinas vendidas removida(s).")
 
     gerar_sitemap(maquinas_com_slug)
-    gerar_feed_merchant(maquinas_com_slug)
+    gerar_feed_xml(maquinas_com_slug)
     atualizar_noscript_index(maquinas_com_slug)
     print("=" * 60)
-    print("TUDO PRONTO! Agora basta subir no GitHub (index.html, sitemap.xml, feed_merchant.xml e pasta maquinas/).")
+    print("PRONTO! Suba no GitHub: index.html, sitemap.xml, feed.xml e a pasta maquinas/.")
 
 
 if __name__ == "__main__":
