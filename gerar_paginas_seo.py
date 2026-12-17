@@ -139,6 +139,70 @@ def montar_titulo_produto_limpo(nome: str, ano: str, local_curto: str) -> str:
     return f"{nome} - {local_curto}"
 
 
+def montar_textos_equipamento(
+    maquina: dict,
+    nome: str,
+    marca: str,
+    ano: str,
+    horas,
+    local_curto: str,
+    preco_fmt: str,
+) -> tuple[str, str, str]:
+    """
+    Retorna (html_box_descricao, desc_meta_seo, desc_completa_schema_e_feed).
+    Usa o campo opcional 'descricao' do maquinas.js quando preenchido;
+    caso contrário, gera um texto limpo focado apenas na máquina e na sua localização real.
+    """
+    desc_custom = str(maquina.get("descricao") or "").strip()
+
+    partes_ficha = [f"{nome}, marca {marca}, ano {ano}"]
+    if horas:
+        partes_ficha.append(f"com {horas} horas trabalhadas")
+    partes_ficha.append(f"localizado em {local_curto}")
+    resumo_ficha = ", ".join(partes_ficha) + "."
+
+    texto_atendimento = (
+        "Visita presencial na propriedade combinada diretamente com nossa equipe, "
+        "além de fotos adicionais e vídeo do equipamento funcionando enviados pelo WhatsApp "
+        "para compradores de todo o Brasil."
+    )
+
+    if desc_custom:
+        paragrafos_custom = [
+            f"<p>{html.escape(linha.strip())}</p>"
+            for linha in desc_custom.splitlines()
+            if linha.strip()
+        ]
+        html_box = "\n                ".join(
+            paragrafos_custom + [f"<p>{html.escape(texto_atendimento)}</p>"]
+        )
+        desc_completa = (
+            f"{nome} ({ano}) em {local_curto}. {desc_custom} "
+            f"Valor: {preco_fmt}. Negociação direta pelo WhatsApp na AgroGiro."
+        )
+        desc_meta = f"{nome} ({ano}) em {local_curto} por {preco_fmt}. {desc_custom}"
+        if len(desc_meta) > 160:
+            desc_meta = desc_meta[:157].rstrip() + "..."
+    else:
+        html_box = (
+            f"<p>{html.escape(resumo_ficha)} Equipamento usado disponível para negociação direta "
+            f"pelo WhatsApp na AgroGiro.</p>\n"
+            f"                <p>{html.escape(texto_atendimento)}</p>"
+        )
+        desc_completa = (
+            f"{resumo_ficha} Preço: {preco_fmt}. "
+            "Negociação direta pelo WhatsApp na AgroGiro com envio de fotos adicionais, "
+            "vídeo funcionando e atendimento para todo o Brasil."
+        )
+        desc_meta = (
+            f"{nome} usado em {local_curto}, ano {ano}"
+            + (f", {horas}h" if horas else "")
+            + f", por {preco_fmt}. Fotos reais e negociação direta pelo WhatsApp na AgroGiro."
+        )
+
+    return html_box, desc_meta, desc_completa
+
+
 # ==============================================================================
 # 2. GERAÇÃO DAS PÁGINAS HTML INDIVIDUAIS POR MÁQUINA (maquinas/<slug>.html)
 # ==============================================================================
@@ -176,11 +240,8 @@ def montar_html_maquina(maquina: dict, slug: str, relacionadas: list[tuple[dict,
 
     titulo_base = montar_titulo_produto_limpo(nome, ano, local_curto)
     titulo_seo = f"{titulo_base} - R$ {preco_int} | AgroGiro"
-    desc_seo = (
-        f"{nome} usado à venda com foco em Bauru, Marília, Ourinhos, Itaporanga, Franca, "
-        f"Jaboticabal (SP) e todo o Brasil. Marca {marca}, ano {ano}"
-        + (f", {horas} horas" if horas else "")
-        + f", localizado na {local_completo}. Preço: {preco_fmt}. Negociação direta pelo WhatsApp na AgroGiro."
+    html_box_desc, desc_meta, desc_schema = montar_textos_equipamento(
+        maquina, nome, marca, ano, horas, local_curto, preco_fmt
     )
 
     schema_obj = {
@@ -190,7 +251,7 @@ def montar_html_maquina(maquina: dict, slug: str, relacionadas: list[tuple[dict,
                 "@type": "Product",
                 "name": nome,
                 "image": imagens_abs,
-                "description": desc_seo,
+                "description": desc_schema,
                 "sku": f"AGROGIRO-{maquina['id']}",
                 "mpn": f"AGROGIRO-{maquina['id']}",
                 "brand": {"@type": "Brand", "name": marca},
@@ -335,7 +396,7 @@ def montar_html_maquina(maquina: dict, slug: str, relacionadas: list[tuple[dict,
     </script>
 
     <title>{html.escape(titulo_seo)}</title>
-    <meta name="description" content="{html.escape(desc_seo)}">
+    <meta name="description" content="{html.escape(desc_meta)}">
     <link rel="canonical" href="{html.escape(url_canonica)}">
     <link rel="alternate" hreflang="pt-BR" href="{html.escape(url_canonica)}">
     <link rel="icon" href="../imagens/logo.png.png">
@@ -345,12 +406,12 @@ def montar_html_maquina(maquina: dict, slug: str, relacionadas: list[tuple[dict,
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="AgroGiro Máquinas Agrícolas Usadas">
     <meta property="og:title" content="{html.escape(titulo_seo)}">
-    <meta property="og:description" content="{html.escape(desc_seo)}">
+    <meta property="og:description" content="{html.escape(desc_meta)}">
     <meta property="og:url" content="{html.escape(url_canonica)}">
     <meta property="og:image" content="{html.escape(img_principal_abs)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{html.escape(titulo_seo)}">
-    <meta name="twitter:description" content="{html.escape(desc_seo)}">
+    <meta name="twitter:description" content="{html.escape(desc_meta)}">
     <meta name="twitter:image" content="{html.escape(img_principal_abs)}">
 
     <script type="application/ld+json">
@@ -427,6 +488,7 @@ def montar_html_maquina(maquina: dict, slug: str, relacionadas: list[tuple[dict,
 
         .descricao-box {{ background: var(--white); padding: 18px 20px; border-radius: 12px; border: 1px solid #e5e7eb; margin-bottom: 24px; font-size: 0.94rem; color: #374151; }}
         .descricao-box h2 {{ font-size: 1rem; color: var(--green-dark); margin-bottom: 8px; }}
+        .descricao-box p + p {{ margin-top: 10px; }}
 
         .contato-box {{ background: var(--white); padding: 24px; border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: var(--shadow); }}
         .contato-box h2 {{ margin-bottom: 14px; color: var(--green-dark); font-size: 1.1rem; text-align: center; }}
@@ -522,13 +584,11 @@ def montar_html_maquina(maquina: dict, slug: str, relacionadas: list[tuple[dict,
                 <div class="espec"><small>Ano</small><strong>{html.escape(ano)}</strong></div>
                 <div class="espec"><small>Horas / Estado</small><strong>{html.escape(horas_txt)}</strong></div>
                 <div class="espec"><small>Local / Região</small><strong>{html.escape(local_curto)}</strong></div>
-                <div class="espec"><small>Condição</small><strong>Usado • Disponível</strong></div>
-                <div class="espec"><small>Código do Anúncio</small><strong>AGROGIRO-{maquina['id']}</strong></div>
             </div>
 
             <div class="descricao-box">
                 <h2>Informações do equipamento</h2>
-                <p>{html.escape(desc_seo)} Visita presencial na propriedade combinada diretamente com nossa equipe, além de fotos adicionais e vídeo funcionando enviados pelo WhatsApp.</p>
+                {html_box_desc}
             </div>
 
             <div class="contato-box">
@@ -672,7 +732,7 @@ def gerar_feed_xml(maquinas_com_slug: list[tuple[dict, str]]):
         "  <channel>",
         "    <title>AgroGiro Máquinas Agrícolas Usadas</title>",
         f"    <link>{SITE_URL}/</link>",
-        "    <description>Máquinas agrícolas usadas à venda em Bauru, Marília, Ourinhos, Itaporanga, Franca, Jaboticabal (SP) e todo o Brasil com preço real: tratores, colheitadeiras, plantadeiras, pulverizadores e implementos. Negocie direto no WhatsApp.</description>",
+        "    <description>Máquinas agrícolas usadas à venda em todo o Brasil com preço real: tratores, colheitadeiras, plantadeiras, pulverizadores e implementos. Negocie direto no WhatsApp.</description>",
         "",
     ]
 
@@ -685,6 +745,7 @@ def gerar_feed_xml(maquinas_com_slug: list[tuple[dict, str]]):
         local_completo = str(m.get("local") or "Brasil").strip()
         local_curto = regiao_curta(local_completo)
         preco_num = float(m.get("preco") or 0)
+        preco_fmt = formatar_preco_centavos(preco_num)
         link = f"{SITE_URL}/maquinas/{slug}"
 
         imgs_abs = [url_imagem_absoluta(i) for i in extrair_imagens(m)]
@@ -692,11 +753,8 @@ def gerar_feed_xml(maquinas_com_slug: list[tuple[dict, str]]):
         imgs_extras = imgs_abs[1:10]
 
         titulo_feed = montar_titulo_produto_limpo(nome, ano, local_curto)[:150]
-        desc_feed = (
-            f"{nome} usado à venda com foco em Bauru, Marília, Ourinhos, Itaporanga, Franca, "
-            f"Jaboticabal (SP) e todo o Brasil. Marca {marca}, ano {ano}"
-            + (f", {horas} horas" if horas else "")
-            + f", localizado na {local_completo}. Negociação direta pelo WhatsApp na AgroGiro."
+        _, _, desc_feed = montar_textos_equipamento(
+            m, nome, marca, ano, horas, local_curto, preco_fmt
         )
 
         linhas.append("    <item>")
