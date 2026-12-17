@@ -31,10 +31,135 @@ jobs:
         run: python gerar_paginas_seo.py
 
       - name: Salvar arquivos atualizados no repositório
+        id: git_sync
         run: |
           git config user.name "Robo AgroGiro"
           git config user.email "contato.agrogiro@gmail.com"
           git add -A maquinas sitemap.xml feed.xml index.html
-          git diff --staged --quiet || git commit -m "Atualiza paginas SEO, sitemap.xml e feed.xml"
-          git pull --rebase
-          git push
+          git -c core.quotepath=false diff --cached --no-renames --name-status -- 'maquinas/*.html' 'index.html' > /tmp/alterados_indexnow.txt
+          if git diff --staged --quiet; then
+            echo "houve_mudanca=false" >> "$GITHUB_OUTPUT"
+            echo "Nenhuma alteração para enviar."
+          else
+            git commit -m "Atualiza paginas SEO, sitemap.xml e feed.xml"
+            git pull --rebase
+            git push
+            echo "houve_mudanca=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Notificar IndexNow (somente URLs alteradas)
+        if: steps.git_sync.outputs.houve_mudanca == 'true'
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          HOST: agrogiro-multmarcas.com.br
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+
+          key = os.environ.get("INDEXNOW_KEY", "").strip()
+          host = os.environ["HOST"].strip()
+          diff_file = Path("/tmp/alterados_indexnow.txt")
+
+          if not key:
+              print("[AVISO] Secret INDEXNOW_KEY não configurado. Pulando notificação IndexNow.")
+              sys.exit(0)
+
+          if not diff_file.exists():
+              print("[INFO] Lista de alterações não encontrada. Nada a enviar.")
+              sys.exit(0)
+
+          url_status_esperado = {}
+          for linha in diff_file.read_text(encoding="utf-8").splitlines():
+              partes = linha.strip().split("\t", 1)
+              if len(partes) != 2:
+                  continue
+              status, caminho = partes[0].strip(), partes[1].strip()
+              if caminho == "index.html":
+                  url = f"https://{host}/"
+              else:
+                  url = f"https://{host}/{caminho}"
+              url_status_esperado[url] = 404 if status.startswith("D") else 200
+
+          if not url_status_esperado:
+              print("[INFO] Nenhuma página HTML de máquina ou home alterada.")
+              sys.exit(0)
+
+          def http_status(url: str) -> int:
+              req = urllib.request.Request(
+                  url,
+                  method="GET",
+                  headers={"User-Agent": "AgroGiro-IndexNow-Check/1.0"},
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      return resp.status
+              except urllib.error.HTTPError as e:
+                  return e.code
+              except Exception:
+                  return 0
+
+          key_url = f"https://{host}/{key}.txt"
+          if http_status(key_url) != 200:
+              print(f"[AVISO] Arquivo de chave não encontrado no ar: {key_url}. Pulando IndexNow.")
+              sys.exit(0)
+
+          pendentes = {u: exp for u, exp in url_status_esperado.items() if u != f"https://{host}/"}
+          prontas = []
+          for tentativa in range(8):
+              ainda_pendentes = {}
+              for u, exp in pendentes.items():
+                  if http_status(u) == exp:
+                      prontas.append(u)
+                  else:
+                      ainda_pendentes[u] = exp
+              pendentes = ainda_pendentes
+              if not pendentes:
+                  break
+              if tentativa < 7:
+                  time.sleep(15)
+
+          home_url = f"https://{host}/"
+          if home_url in url_status_esperado and http_status(home_url) == 200:
+              prontas.append(home_url)
+
+          if pendentes:
+              print(
+                  "[AVISO] URL(s) ainda não refletida(s) no ar após aguardar "
+                  f"(não enviadas): {sorted(pendentes.keys())}"
+              )
+
+          urls_envio = sorted(set(prontas))[:10000]
+          if not urls_envio:
+              print("[AVISO] Nenhuma URL confirmada no ar para enviar ao IndexNow.")
+              sys.exit(0)
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": key_url,
+              "urlList": urls_envio,
+          }
+          data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=data,
+              method="POST",
+              headers={"Content-Type": "application/json; charset=utf-8"},
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  print(f"[OK] IndexNow HTTP {resp.status} — {len(urls_envio)} URL(s) enviada(s):")
+                  for u in urls_envio:
+                      print("  -", u)
+          except urllib.error.HTTPError as e:
+              corpo = e.read().decode("utf-8", errors="ignore")
+              print(f"[AVISO] IndexNow retornou HTTP {e.code}: {corpo}")
+          except Exception as e:
+              print(f"[AVISO] Erro ao contatar IndexNow: {e}")
+          PY
