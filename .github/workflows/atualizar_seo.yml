@@ -1,0 +1,40 @@
+name: Atualizar SEO, Sitemap e Feed AgroGiro
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'maquinas.js'
+      - 'gerar_paginas_seo.py'
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar-seo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar arquivos do site
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Gerar páginas HTML, sitemap.xml e feed.xml
+        env:
+          TZ: America/Sao_Paulo
+        run: python gerar_paginas_seo.py
+
+      - name: Salvar arquivos atualizados no repositório
+        run: |
+          git config user.name "Robo AgroGiro"
+          git config user.email "contato.agrogiro@gmail.com"
+          git add -A maquinas sitemap.xml feed.xml index.html
+          git diff --staged --quiet || git commit -m "Atualiza paginas SEO, sitemap.xml e feed.xml"
+          git pull --rebase
+          git push
