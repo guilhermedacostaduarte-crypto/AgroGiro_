@@ -804,30 +804,6 @@ const maquinas = [
         }
     },
     {
-        "id": 44,
-        "nome": "Pulverizador Jacto Advance 3000 - 18 metros de barra (Único Dono)",
-        "marca": "Jacto",
-        "ano": 2022,
-        "preco": 130000,
-        "local": "Região de Palestina-SP",
-        "imagens": [
-            "imagens/Jacto Advance 3000-01.jpg.jpeg",
-            "imagens/Jacto Advance 3000-02.jpg.jpeg",
-            "imagens/Jacto Advance 3000-03.jpg.jpeg",
-            "imagens/Jacto Advance 3000-04.jpg.jpeg",
-            "imagens/Jacto Advance 3000-05.jpg.jpeg",
-            "imagens/Jacto Advance 3000-06.jpg.jpeg",
-            "imagens/Jacto Advance 3000-07.jpg.jpeg",
-            "imagens/Jacto Advance 3000-08.jpg.jpeg",
-            "imagens/Jacto Advance 3000-09.jpg.jpeg"
-        ],
-        "tipo": "Implementos",
-        "vendedor": {
-            "telefone": "16 99785-4876",
-            "email": "contato.agrogiro@gmail.com"
-        }
-    },
-    {
         "id": 45,
         "nome": "Pulverizador Jacto Columbia 2000 - 18 metros",
         "marca": "Jacto",
