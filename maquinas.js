@@ -183,7 +183,7 @@ const maquinas = [
     {
         "id": 42,
         "nome": "Trator Massey Ferguson 7318 - Tração 4x4 - 180cv",
-        "marca": "Massey Fergunson",
+        "marca": "Massey Ferguson",
         "ano": 2024,
         "horas": 1200,
         "preco": 450000,
@@ -722,7 +722,7 @@ const maquinas = [
         "marca": "Fankhauser",
         "ano": 2008,
         "preco": 53000,
-        "local": "Região de Espiríto Santo do Turvo-SP",
+        "local": "Região de Espírito Santo do Turvo-SP",
         "imagens": [
             "imagens/Plantadeira Fankhauser 5030 9 linhas-06.jpg.jpeg",
             "imagens/Plantadeira Fankhauser 5030 9 linhas-07.jpg.jpeg",
