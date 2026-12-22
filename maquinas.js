@@ -263,7 +263,8 @@ const maquinas = [
         "marca": "John Deere",
         "ano": 2017,
         "horas": 3186,
-        "preco": 540000,
+        "preco_anterior": 540000,
+        "preco": 500000,
         "local": "Região de Botucatu-SP",
         "imagens": [
             "Cliente Raphael/ColhedoraS440_05.jpg.jpeg",
@@ -310,7 +311,8 @@ const maquinas = [
         "nome": "Plantadora Adubadora de Soja COP CA 9/9",
         "marca": "Tatu Marchesan",
         "ano": 2019,
-        "preco": 165000,
+        "preco_anterior": 165000,
+        "preco": 155000,
         "local": "Região de Botucatu-SP",
         "imagens": [
             "Cliente Raphael/97291-PLANTADORA ADUBADORA DE SOJA COP CA 99-1.jpg.jpeg",
@@ -330,7 +332,8 @@ const maquinas = [
         "marca": "CBT",
         "ano": 1990,
         "horas": 2477,
-        "preco": 110000,
+        "preco_anterior": 110000,
+        "preco": 105000,
         "local": "Região de Botucatu-SP",
         "imagens": [
             "Cliente Raphael/CarregaderiaCBT8060-2477h_1.jpg.jpg",
@@ -351,7 +354,8 @@ const maquinas = [
         "nome": "Plantadeira de Cana TT 8022BT (Automatizada)",
         "marca": "TT do Brasil",
         "ano": 2023,
-        "preco": 430000,
+        "preco_anterior": 430000,
+        "preco": 415000,
         "local": "Região de Botucatu-SP",
         "imagens": [
             "Cliente Raphael/97319-PLANTADEIRA CANA TT 8022BT-1.jpg.jpeg",
@@ -370,7 +374,8 @@ const maquinas = [
         "nome": "Plantadeira de Cana TT 8022 (Automatizada)",
         "marca": "TT do Brasil",
         "ano": 2020,
-        "preco": 375000,
+        "preco_anterior": 375000,
+        "preco": 350000,
         "local": "Região de Botucatu-SP",
         "imagens": [
             "Cliente Raphael/97311-PLANTADEIRA DE CANA  TT 8022-1.jpg.jpeg",
@@ -389,7 +394,8 @@ const maquinas = [
         "nome": "Plantadeira de Cana DMB",
         "marca": "DMB",
         "ano": 2009,
-        "preco": 270000,
+        "preco_anterior": 270000,
+        "preco": 260000,
         "local": "Região de Botucatu-SP",
         "imagens": [
             "Cliente Raphael/97150-PLANTADEIRA DE CANA DMB_1.jpg.jpeg",
@@ -427,7 +433,8 @@ const maquinas = [
         "nome": "CARRETA SULCADORA TORTA 150MM",
         "marca": "CARDEROLI",
         "ano": 2023,
-        "preco": 130000,
+        "preco_anterior": 130000,
+        "preco": 125000,
         "local": "Região de Botucatu-SP",
         "imagens": [
             "Cliente Raphael/97122-CARRETA SULCADORA TORTA150MM_1.jpg .jpeg",
@@ -601,6 +608,27 @@ const maquinas = [
         }
     },
     {
+        "id": 29,
+        "nome": "Trator Massey Ferguson 6713",
+        "marca": "Massey Ferguson",
+        "ano": 2020,
+        "horas": 6000,
+        "preco": 235000,
+        "local": "Região de Ibiúna-SP",
+        "imagens": [
+            "imagens/MF6713.01.jpg.jpeg",
+            "imagens/MF6713.02.jpg.jpeg",
+            "imagens/MF6713.03.jpg.jpeg",
+            "imagens/MF6713.04.jpg.jpeg",
+            "imagens/MF6713.05.jpg.jpeg"
+        ],
+        "tipo": "Trator",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
         "id": 30,
         "nome": "Trator Massey Ferguson 290 (Original/3 Alavancas)",
         "marca": "Massey Ferguson",
@@ -625,7 +653,8 @@ const maquinas = [
         "marca": "Volvo",
         "ano": 2013,
         "horas": 20601,
-        "preco": 305000,
+        "preco_anterior": 305000,
+        "preco": 290000,
         "local": "Região de Botucatu-SP",
         "imagens": [
             "Cliente Raphael/pa_carregaderia_LF70_7.jpg.jpeg",
