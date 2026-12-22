@@ -289,7 +289,8 @@ const maquinas = [
         "nome": "Pulverizador Jacto Condor 800 - Barra de 14 metros (Elétrico eletrônico, 4 sessões)",
         "marca": "Jacto",
         "ano": 2024,
-        "preco": 70000,
+        "preco_anterior": 70000,
+        "preco": 65000,
         "local": "Região de Marília-SP",
         "imagens": [
             "Cliente_Douglas/Pulverizador Jacto_Condor 800_1.jpg.jpeg",
@@ -547,7 +548,8 @@ const maquinas = [
         "nome": "Arrancadeira de Mandioca e Batata ",
         "marca": "CLK",
         "ano": 2025,
-        "preco": 45000,
+        "preco_anterior": 45000,
+        "preco": 42000,
         "local": "Região de Marília-SP",
         "imagens": [
             "Cliente_Douglas/Arrancadeira de mandioca_1.jpg.jpeg",
