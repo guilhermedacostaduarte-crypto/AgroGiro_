@@ -611,27 +611,6 @@ const maquinas = [
         }
     },
     {
-        "id": 29,
-        "nome": "Trator Massey Ferguson 6713",
-        "marca": "Massey Ferguson",
-        "ano": 2020,
-        "horas": 6000,
-        "preco": 235000,
-        "local": "Região de Ibiúna-SP",
-        "imagens": [
-            "imagens/MF6713.01.jpg.jpeg",
-            "imagens/MF6713.02.jpg.jpeg",
-            "imagens/MF6713.03.jpg.jpeg",
-            "imagens/MF6713.04.jpg.jpeg",
-            "imagens/MF6713.05.jpg.jpeg"
-        ],
-        "tipo": "Trator",
-        "vendedor": {
-            "telefone": "16 99785-4876",
-            "email": "contato.agrogiro@gmail.com"
-        }
-    },
-    {
         "id": 30,
         "nome": "Trator Massey Ferguson 290 (Original/3 Alavancas)",
         "marca": "Massey Ferguson",
