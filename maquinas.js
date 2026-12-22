@@ -865,6 +865,94 @@ const maquinas = [
             "telefone": "16 99785-4876",
             "email": "contato.agrogiro@gmail.com"
         }
+    },
+    {
+        "id": 47,
+        "nome": "Grade Civemasa 14x38",
+        "marca": "Civemasa",
+        "ano": 2022,
+        "preco": 110000,
+        "local": "Região de Tapurah-MT",
+        "imagens": [
+            "imagens/Grade civemasa 14x38-01.jpg.jpeg",
+            "imagens/Grade civemasa 14x38-02.jpg.jpeg",
+            "imagens/Grade civemasa 14x38-03.jpg.jpeg",
+            "imagens/Grade civemasa 14x38-04.jpg.jpeg",
+            "imagens/Grade civemasa 14x38-05.jpg.jpeg",
+            "imagens/Grade civemasa 14x38-06.jpg.jpeg"
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
+        "id": 48,
+        "nome": "Bazuka Jan 25.000 (Descarga rápida - Kit combate a incêndio)",
+        "marca": "Jan",
+        "ano": 2017,
+        "preco": 190000,
+        "local": "Região de Tapurah-MT",
+        "imagens": [
+            "imagens/Bazuka jan 25.000-01.jpg.jpeg",
+            "imagens/Bazuka jan 25.000-02.jpg.jpeg",
+            "imagens/Bazuka jan 25.000-03.jpg.jpeg",
+            "imagens/Bazuka jan 25.000-04.jpg.jpeg",
+            "imagens/Bazuka jan 25.000-05.jpg.jpeg"
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
+        "id": 49,
+        "nome": "Tanque São José - TA 12000",
+        "marca": "São José",
+        "ano": 2021,
+        "preco": 160000,
+        "local": "Região de Tapurah-MT",
+        "imagens": [
+            "imagens/Tanque São José-01.jpg.jpeg",
+            "imagens/Tanque São José-02.jpg.jpeg",
+            "imagens/Tanque São José-03.jpg.jpeg",
+            "imagens/Tanque São José-04.jpg.jpeg",
+            "imagens/Tanque São José-05.jpg.jpeg",
+            "imagens/Tanque São José-06.jpg.jpeg",
+            "imagens/Tanque São José-07.jpg.jpeg",
+            "imagens/Tanque São José-08.jpg.jpeg",
+            "imagens/Tanque São José-09.jpg.jpeg"
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
+        "id": 50,
+        "nome": "Plataforma de milho 8140 (18 linhas x 45cm)",
+        "marca": "Stara",
+        "ano": 2022,
+        "preco": 125000,
+        "local": "Região de Tapurah-MT",
+        "imagens": [
+            "imagens/Plataforma Stara Brava 8140-01.jpg.jpeg",
+            "imagens/Plataforma Stara Brava 8140-02.jpg.jpeg",
+            "imagens/Plataforma Stara Brava 8140-03.jpg.jpeg",
+            "imagens/Plataforma Stara Brava 8140-04.jpg.jpeg",
+            "imagens/Plataforma Stara Brava 8140-05.jpg.jpeg",
+            "imagens/Plataforma Stara Brava 8140-06.jpg.jpeg",
+            "imagens/Plataforma Stara Brava 8140-07.jpg.jpeg",
+            "imagens/Plataforma Stara Brava 8140-08.jpg.jpeg"
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
     }
     
 ];
