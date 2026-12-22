@@ -859,6 +859,31 @@ const maquinas = [
             "telefone": "16 99785-4876",
             "email": "contato.agrogiro@gmail.com"
         }
+    },
+    {
+        "id": 46,
+        "nome": "Pulverizador Futurjet- Modelo 1422x (com desligamento de seções - Bomba JP150 - Barras de 28mts motor FPT - Piloto automático e Agricultura de precisão Agres)",
+        "marca": "Futurjet",
+        "ano": 2022,
+        "preco": 165000,
+        "local": "Região de Tangará da Serra-MT",
+        "imagens": [
+            "imagens/Pulverizador Futurjet-01.jpg.jpeg",
+            "imagens/Pulverizador Futurjet-02.jpg.jpeg",
+            "imagens/Pulverizador Futurjet-03.jpg.jpeg",
+            "imagens/Pulverizador Futurjet-04.jpg.jpeg",
+            "imagens/Pulverizador Futurjet-05.jpg.jpeg",
+            "imagens/Pulverizador Futurjet-06.jpg.jpeg",
+            "imagens/Pulverizador Futurjet-07.jpg.jpeg",
+            "imagens/Pulverizador Futurjet-08.jpg.jpeg",
+            "imagens/Pulverizador Futurjet-09.jpg.jpeg",
+            "imagens/Pulverizador Futurjet-10.jpg.jpeg"
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
     }
     
 ];
