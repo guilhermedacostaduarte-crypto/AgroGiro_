@@ -70,7 +70,8 @@ const maquinas = [
         "marca": "Valtra",
         "ano": 2019,
         "horas": 3800,
-        "preco": 420000,
+        "preco_anterior": 420000,
+        "preco": 400000,
         "local": "Região de Taquarituba-SP",
         "imagens": [
             "imagens/Valtra BH 194-04.jpeg.jpeg",
