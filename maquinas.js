@@ -286,7 +286,7 @@ const maquinas = [
     },
     {
         "id": 11,
-        "nome": "Pulverizador Jacto Condor 800 - Barra de 14 metros (Elétrico eletrônico, 4 sessões)",
+        "nome": "Pulverizador Jacto Condor 800 - 14 metros de barra (Elétrico eletrônico, 4 sessões)",
         "marca": "Jacto",
         "ano": 2024,
         "preco_anterior": 70000,
@@ -843,7 +843,7 @@ const maquinas = [
     },
     {
         "id": 46,
-        "nome": "Pulverizador Futurjet- Modelo 1422x (com desligamento de seções - Bomba JP150 - Barras de 28mts motor FPT - Piloto automático e Agricultura de precisão Agres)",
+        "nome": "Pulverizador Futurjet- Modelo 1422x (com desligamento de seções - Bomba JP150 - 28mts de barra - Motor FPT - Piloto automático e Agricultura de precisão Agres)",
         "marca": "Futurjet",
         "ano": 2022,
         "preco": 165000,
@@ -947,6 +947,114 @@ const maquinas = [
             "imagens/Plataforma Stara Brava 8140-06.jpg.jpeg",
             "imagens/Plataforma Stara Brava 8140-07.jpg.jpeg",
             "imagens/Plataforma Stara Brava 8140-08.jpg.jpeg"
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
+        "id": 51,
+        "nome": "Pulverizador Uniport 2000 - 24 metros de barra (Com Piloto Trimble Ez-pilot)",
+        "marca": "Jacto",
+        "ano": 2001,
+        "preco": 190000,
+        "local": "Região de Tangará da Serra-MT",
+        "imagens": [
+            "imagens/Uniport 2000-01.jpg.jpeg",
+            "imagens/Uniport 2000-02.jpg.jpeg",
+            "imagens/Uniport 2000-03.jpg.jpeg",
+            "imagens/Uniport 2000-04.jpg.jpeg",
+            "imagens/Uniport 2000-05.jpg.jpeg",
+            "imagens/Uniport 2000-06.jpg.jpeg",
+            "imagens/Uniport 2000-07.jpg.jpeg",
+            "imagens/Uniport 2000-08.jpg.jpeg",
+            "imagens/Uniport 2000-09.jpg.jpeg"
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
+        "id": 52,
+        "nome": "Pulverizador Uniport 3030 - 32 metros de barra (Desligamento bico a bico - Chicote de barras e quadro novos - Pilot hidráulico Trimble)",
+        "marca": "Jacto",
+        "ano": 2018,
+        "horas": 8000,
+        "preco": 620000,
+        "local": "Região de Tangará da Serra-MT",
+        "imagens": [
+            "imagens/Uniport 3030-tangaradaserra-01.jpg.jpeg",
+            "imagens/Uniport 3030-tangaradaserra-02.jpg.jpeg",
+            "imagens/Uniport 3030-tangaradaserra-03.jpg.jpeg",
+            "imagens/Uniport 3030-tangaradaserra-04.jpg.jpeg",
+            "imagens/Uniport 3030-tangaradaserra-05.jpg.jpeg",
+            "imagens/Uniport 3030-tangaradaserra-06.jpg.jpeg",
+            "imagens/Uniport 3030-tangaradaserra-07.jpg.jpeg",
+            "imagens/Uniport 3030-tangaradaserra-08.jpg.jpeg",
+            "imagens/Uniport 3030-tangaradaserra-09.jpg.jpeg",
+            "imagens/Uniport 3030-tangaradaserra-10.jpg.jpeg"
+
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
+        "id": 53,
+        "nome": "Distribuidor Jan - Lancer 12000Th (Com Taxa Variável Hexagon Ti7 - "NUNCA USADO")",
+        "marca": "Jan",
+        "ano": 2022,
+        "preco": 297000,
+        "local": "Região de Tangará da Serra-MT",
+        "imagens": [
+            "imagens/Distribuidor Jan-01.jpg.jpeg",
+            "imagens/Distribuidor Jan-02.jpg.jpeg",
+            "imagens/Distribuidor Jan-03.jpg.jpeg",
+            "imagens/Distribuidor Jan-04.jpg.jpeg"
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
+        "id": 54,
+        "nome": "Distribuidor de Adubo e Calcário - Tatu DCA2 7500 - Esteira 80cm",
+        "marca": "Tatu",
+        "ano": 2020,
+        "preco": 40000,
+        "local": "Região de Tangará da Serra-MT",
+        "imagens": [
+            "imagens/Distribuidor tatu 7500-tangara da serra-01.jpg.jpeg",
+            "imagens/Distribuidor tatu 7500-tangara da serra-02.jpg.jpeg",
+            "imagens/Distribuidor tatu 7500-tangara da serra-03.jpg.jpeg",
+            "imagens/Distribuidor tatu 7500-tangara da serra-04.jpg.jpeg"
+        ],
+        "tipo": "Implementos",
+        "vendedor": {
+            "telefone": "16 99785-4876",
+            "email": "contato.agrogiro@gmail.com"
+        }
+    },
+    {
+        "id": 55,
+        "nome": "Embutidor JM - Eg420s (NUNCA USADO)",
+        "marca": "JM",
+        "ano": 2022,
+        "preco": 65000,
+        "local": "Região de Tangará da Serra-MT",
+        "imagens": [
+            "imagens/Embutidor JM-01.jpg.jpeg",
+            "imagens/Embutidor JM-02.jpg.jpeg",
+            "imagens/Embutidor JM-03.jpg.jpeg",
+            "imagens/Embutidor JM-04.jpg.jpeg"
         ],
         "tipo": "Implementos",
         "vendedor": {
