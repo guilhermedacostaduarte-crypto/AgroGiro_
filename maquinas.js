@@ -1027,7 +1027,7 @@ const maquinas = [
     {
         "id": 54,
         "nome": "Distribuidor de Adubo e Calcário - Tatu DCA2 7500 - Esteira 80cm",
-        "marca": "Tatu",
+        "marca": "Tatu Marchesan",
         "ano": 2020,
         "preco": 40000,
         "local": "Região de Tangará da Serra-MT",
