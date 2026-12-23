@@ -1007,7 +1007,7 @@ const maquinas = [
     },
     {
         "id": 53,
-        "nome": "Distribuidor Jan - Lancer 12000Th (Com Taxa Variável Hexagon Ti7 - "NUNCA USADO")",
+        "nome": "Distribuidor Jan - Lancer 12000Th (Com Taxa Variável Hexagon Ti7 - NUNCA USADO)",
         "marca": "Jan",
         "ano": 2022,
         "preco": 297000,
