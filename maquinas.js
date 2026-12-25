@@ -956,7 +956,7 @@ const maquinas = [
     },
     {
         "id": 52,
-        "nome": "Pulverizador Uniport 3030 - 32 metros de barra (Desligamento bico a bico - Chicote de barras e quadro novos - Pilot hidráulico Trimble)",
+        "nome": "Pulverizador Uniport 3030 - 32 metros de barra (Desligamento bico a bico - Chicote de barras e quadro novos - Piloto hidráulico Trimble)",
         "marca": "Jacto",
         "ano": 2018,
         "horas": 8000,
